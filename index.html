@@ -16,23 +16,14 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    button,
-    input,
-    textarea {
-      outline: none;
-    }
+    button, input, textarea { outline: none; }
 
-    button:focus,
-    input:focus,
-    textarea:focus,
-    button:active {
+    button:focus, input:focus, textarea:focus, button:active {
       outline: none;
       box-shadow: none;
     }
 
-    button:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible {
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
       outline: 2px solid #38bdf8;
       outline-offset: 1px;
     }
@@ -45,10 +36,7 @@
       min-height: 100vh;
     }
 
-    .contenedor {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    .contenedor { max-width: 720px; margin: 0 auto; }
 
     .encabezado {
       background: rgba(30, 41, 59, 0.92);
@@ -62,133 +50,71 @@
       margin-bottom: 0.55rem;
     }
 
-    .encabezado-izq {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      min-width: 0;
-    }
+    .encabezado-izq { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
 
     .icono-pequeno {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      max-width: 36px;
-      min-height: 36px;
-      max-height: 36px;
-      border-radius: 9px;
-      object-fit: cover;
-      display: block;
-      border: 1px solid #60a5fa;
+      width: 36px; height: 36px; min-width: 36px; max-width: 36px;
+      min-height: 36px; max-height: 36px; border-radius: 9px;
+      object-fit: cover; display: block; border: 1px solid #60a5fa;
     }
 
-    .encabezado h1 {
-      margin: 0;
-      font-size: 0.98rem;
-      color: #ffffff;
-      line-height: 1.15;
-    }
+    .encabezado h1 { margin: 0; font-size: 0.98rem; color: #ffffff; line-height: 1.15; }
 
     .encabezado p {
-      margin: 0.1rem 0 0;
-      font-size: 0.72rem;
-      color: #94a3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 0.1rem 0 0; font-size: 0.72rem; color: #94a3b8;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .chip-tasa {
-      background: #0f172a;
-      border: 1px solid #38bdf8;
-      color: #7dd3fc;
-      border-radius: 999px;
-      padding: 0.24rem 0.58rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background: #0f172a; border: 1px solid #38bdf8; color: #7dd3fc;
+      border-radius: 999px; padding: 0.24rem 0.58rem; font-size: 0.72rem;
+      font-weight: 700; white-space: nowrap; flex-shrink: 0;
     }
 
     .wheel-dock {
-      background: rgba(30, 41, 59, 0.95);
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 0.5rem 0.6rem;
-      margin-bottom: 0.55rem;
+      background: rgba(30, 41, 59, 0.95); border: 1px solid #334155;
+      border-radius: 14px; padding: 0.5rem 0.6rem; margin-bottom: 0.55rem;
     }
 
-    .wheel-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
+    .wheel-controls { display: flex; align-items: center; gap: 0.35rem; }
 
     .wheel-arrow {
-      width: 30px;
-      height: 32px;
-      flex-shrink: 0;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background-color: #0f172a;
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
+      width: 30px; height: 32px; flex-shrink: 0; border-radius: 8px;
+      border: 1px solid #475569; background-color: #0f172a; color: #ffffff;
+      font-size: 1.05rem; font-weight: 700; cursor: pointer;
     }
 
     .wheel-arrow:hover { background-color: #334155; }
 
     .wheel-track {
-      display: flex;
-      gap: 0.35rem;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      flex: 1;
+      display: flex; gap: 0.35rem; overflow-x: auto;
+      scroll-behavior: smooth; scrollbar-width: none; flex: 1;
     }
 
     .wheel-track::-webkit-scrollbar { display: none; }
 
     .wheel-node {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.32rem;
-      padding: 0.4rem 0.68rem;
-      border-radius: 999px;
-      border: 1px solid #334155;
-      background-color: #0f172a;
-      color: #cbd5e1;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.32rem;
+      padding: 0.4rem 0.68rem; border-radius: 999px; border: 1px solid #334155;
+      background-color: #0f172a; color: #cbd5e1; font-size: 0.75rem;
+      font-weight: 700; white-space: nowrap; cursor: pointer;
     }
 
     .wheel-node .node-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: #64748b;
+      width: 6px; height: 6px; border-radius: 50%; background-color: #64748b;
     }
 
     .wheel-node.active {
       background: linear-gradient(135deg, #2563eb, #0284c7);
-      border-color: #7dd3fc;
-      color: #ffffff;
+      border-color: #7dd3fc; color: #ffffff;
     }
 
     .wheel-node.active .node-dot { background-color: #5eead4; }
 
     .wheel-status {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 0.35rem;
-      padding-top: 0.3rem;
-      border-top: 1px solid #334155;
-      font-size: 0.7rem;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.4rem; margin-top: 0.35rem; padding-top: 0.3rem;
+      border-top: 1px solid #334155; font-size: 0.7rem;
     }
 
     .wheel-status span { font-weight: 700; color: #7dd3fc; }
@@ -198,18 +124,13 @@
     .view.active { display: block; }
 
     .panel-principal {
-      background: rgba(30, 41, 59, 0.94);
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 0.75rem;
+      background: rgba(30, 41, 59, 0.94); border: 1px solid #334155;
+      border-radius: 14px; padding: 0.75rem;
     }
 
     .bloque {
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 0.55rem 0.65rem;
-      margin-bottom: 0.5rem;
+      background-color: #0f172a; border: 1px solid #334155;
+      border-radius: 10px; padding: 0.55rem 0.65rem; margin-bottom: 0.5rem;
     }
 
     .bloque-tiempo    { border-left: 3px solid #ec4899; }
@@ -217,144 +138,76 @@
     .bloque-base      { border-left: 3px solid #f59e0b; }
 
     .bloque-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.4rem;
-      margin-bottom: 0.4rem;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.4rem; margin-bottom: 0.4rem; flex-wrap: wrap;
     }
 
-    .bloque-header h2 {
-      margin: 0;
-      font-size: 0.82rem;
-      color: #ffffff;
-    }
+    .bloque-header h2 { margin: 0; font-size: 0.82rem; color: #ffffff; }
 
     .subtotal-pill {
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 0.12rem 0.48rem;
-      border-radius: 999px;
-      background-color: #1e293b;
-      color: #5eead4;
+      font-size: 0.69rem; font-weight: 700; padding: 0.12rem 0.48rem;
+      border-radius: 999px; background-color: #1e293b; color: #5eead4;
       border: 1px solid #334155;
     }
 
-    .fila-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.45rem;
+    .fila-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.45rem; }
+    .fila-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.42rem; }
+
+    .campo { display: flex; flex-direction: column; gap: 0.16rem; }
+
+    .campo label, .resumen-area label {
+      font-size: 0.69rem; font-weight: 600; color: #cbd5e1; line-height: 1.15;
     }
 
-    .fila-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.42rem;
-    }
-
-    .campo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.16rem;
-    }
-
-    .campo label,
-    .resumen-area label {
-      font-size: 0.69rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      line-height: 1.15;
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      padding: 0.4rem 0.5rem;
-      border-radius: 7px;
-      border: 1px solid #334155;
-      background-color: #1e293b;
-      color: #f8fafc;
-      font-size: 0.82rem;
+    input, textarea {
+      width: 100%; padding: 0.4rem 0.5rem; border-radius: 7px;
+      border: 1px solid #334155; background-color: #1e293b;
+      color: #f8fafc; font-size: 0.82rem;
     }
 
     .input-oscuro { background-color: #0f172a; }
-
-    input:focus,
-    textarea:focus {
-      border-color: #38bdf8;
-    }
+    input:focus, textarea:focus { border-color: #38bdf8; }
 
     .btn-mas-opciones {
-      width: 100%;
-      background-color: #0f172a;
-      color: #7dd3fc;
-      border: 1px dashed #475569;
-      border-radius: 9px;
-      padding: 0.45rem 0.65rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 0.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      width: 100%; background-color: #0f172a; color: #7dd3fc;
+      border: 1px dashed #475569; border-radius: 9px;
+      padding: 0.45rem 0.65rem; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; margin-bottom: 0.5rem;
+      display: flex; justify-content: space-between; align-items: center;
     }
 
-    .btn-mas-opciones:hover {
-      background-color: #1e293b;
-      border-color: #38bdf8;
-    }
+    .btn-mas-opciones:hover { background-color: #1e293b; border-color: #38bdf8; }
 
     .extra-desplegable {
-      display: none;
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 0.6rem 0.65rem;
-      margin-bottom: 0.5rem;
+      display: none; background-color: #0f172a; border: 1px solid #334155;
+      border-radius: 10px; padding: 0.6rem 0.65rem; margin-bottom: 0.5rem;
     }
 
     .extra-desplegable.abierto { display: block; }
 
     .subgrupo-extra {
-      padding-bottom: 0.5rem;
-      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem; margin-bottom: 0.5rem;
       border-bottom: 1px solid #1e293b;
     }
 
     .subgrupo-extra:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border-bottom: none;
+      padding-bottom: 0; margin-bottom: 0; border-bottom: none;
     }
 
     .subgrupo-titulo {
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 0.35rem;
+      font-size: 0.73rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;
     }
 
     .resultados {
-      margin-top: 0.55rem;
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 0.5rem 0.65rem;
-      display: grid;
-      gap: 0.15rem;
+      margin-top: 0.55rem; background-color: #0f172a;
+      border: 1px solid #334155; border-radius: 10px;
+      padding: 0.5rem 0.65rem; display: grid; gap: 0.15rem;
     }
 
     .fila-resultado {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.2rem 0;
-      border-bottom: 1px solid #1e293b;
-      font-size: 0.78rem;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.45rem; padding: 0.2rem 0; border-bottom: 1px solid #1e293b;
+      font-size: 0.78rem; flex-wrap: wrap;
     }
 
     .fila-resultado:last-child { border-bottom: none; }
@@ -362,47 +215,19 @@
     .fila-resultado strong { color: #5eead4; font-size: 0.83rem; }
 
     .fila-resultado .bs-tag {
-      color: #93c5fd;
-      font-size: 0.72rem;
-      font-weight: 600;
-      margin-left: 0.22rem;
+      color: #93c5fd; font-size: 0.72rem; font-weight: 600; margin-left: 0.22rem;
     }
 
-    .fila-resultado.destacada strong {
-      color: #38bdf8;
-      font-size: 0.94rem;
-    }
+    .fila-resultado.destacada strong { color: #38bdf8; font-size: 0.94rem; }
 
-    .fila-resultado.saldo strong { color: #fbbf24; }
-
-    .resumen-area {
-      margin-top: 0.55rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .resumen-fila {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .botones-columna {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.38rem;
-    }
+    .resumen-area { margin-top: 0.55rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .resumen-fila { display: flex; flex-direction: column; gap: 0.4rem; }
+    .botones-columna { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.38rem; }
 
     .btn-copiar {
-      background-color: #2563eb;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 0.48rem 0.6rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
+      background-color: #2563eb; color: #ffffff; border: none;
+      border-radius: 8px; padding: 0.48rem 0.6rem; font-size: 0.75rem;
+      font-weight: 700; cursor: pointer;
     }
 
     .btn-copiar:hover { background-color: #1d4ed8; }
@@ -416,100 +241,62 @@
     .btn-guardar:hover { background-color: #b45309; }
 
     .selector-origen {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.38rem;
-      margin-bottom: 0.55rem;
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 0.38rem; margin-bottom: 0.55rem;
     }
 
     .btn-origen {
-      background-color: #0f172a;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 0.4rem 0.55rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
+      background-color: #0f172a; color: #cbd5e1; border: 1px solid #334155;
+      border-radius: 8px; padding: 0.4rem 0.55rem; font-size: 0.74rem;
+      font-weight: 700; cursor: pointer;
     }
 
     .btn-origen.activo {
-      background-color: #0d9488;
-      border-color: #5eead4;
-      color: #ffffff;
+      background-color: #0d9488; border-color: #5eead4; color: #ffffff;
     }
 
-    .historial-lista {
-      display: grid;
-      gap: 0.4rem;
-      margin-top: 0.5rem;
-    }
+    .historial-lista { display: grid; gap: 0.4rem; margin-top: 0.5rem; }
 
     .historial-item {
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 9px;
-      padding: 0.5rem 0.65rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
+      background-color: #0f172a; border: 1px solid #334155; border-radius: 9px;
+      padding: 0.5rem 0.65rem; display: flex; justify-content: space-between;
+      align-items: center; gap: 0.45rem; flex-wrap: wrap;
     }
 
     .historial-meta strong { display: block; font-size: 0.79rem; color: #ffffff; }
     .historial-meta small { font-size: 0.69rem; color: #94a3b8; }
-
     .historial-acciones { display: flex; gap: 0.3rem; }
 
     .btn-hist {
-      background-color: #334155;
-      color: #f8fafc;
-      border: none;
-      border-radius: 6px;
-      padding: 0.32rem 0.5rem;
-      font-size: 0.71rem;
-      font-weight: 700;
-      cursor: pointer;
+      background-color: #334155; color: #f8fafc; border: none;
+      border-radius: 6px; padding: 0.32rem 0.5rem; font-size: 0.71rem;
+      font-weight: 700; cursor: pointer;
     }
 
     .btn-hist.peligro { background-color: #7f1d1d; color: #fecaca; }
-
     .guia-grid { display: grid; gap: 0.4rem; margin-top: 0.5rem; }
 
     .guia-card {
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 9px;
-      padding: 0.55rem 0.7rem;
+      background-color: #0f172a; border: 1px solid #334155;
+      border-radius: 9px; padding: 0.55rem 0.7rem;
     }
 
     .guia-card strong { display: block; font-size: 0.77rem; color: #7dd3fc; margin-bottom: 0.12rem; }
     .guia-card p { margin: 0; font-size: 0.73rem; color: #cbd5e1; line-height: 1.28; }
 
     .ticket-modal {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(2, 6, 23, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0.8rem;
-      z-index: 60;
+      position: fixed; inset: 0; background-color: rgba(2, 6, 23, 0.85);
+      display: none; align-items: center; justify-content: center;
+      padding: 0.8rem; z-index: 60;
     }
 
     .ticket-modal.abierto { display: flex; }
 
     .ticket-hoja {
-      background-color: #ffffff;
-      color: #000000;
-      font-family: "Courier New", Courier, monospace;
-      width: 100%;
-      max-width: 265px;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      line-height: 1.35;
+      background-color: #ffffff; color: #000000;
+      font-family: "Courier New", Courier, monospace; width: 100%;
+      max-width: 265px; padding: 12px; border-radius: 8px;
+      font-size: 12px; line-height: 1.35;
     }
 
     .ticket-centro { text-align: center; }
@@ -520,20 +307,12 @@
     .ticket-total { font-size: 14px; font-weight: 700; margin-top: 4px; }
 
     .ticket-controles {
-      margin-top: 10px;
-      display: flex;
-      gap: 6px;
-      font-family: system-ui, sans-serif;
+      margin-top: 10px; display: flex; gap: 6px; font-family: system-ui, sans-serif;
     }
 
     .ticket-controles button {
-      flex: 1;
-      padding: 7px;
-      border-radius: 6px;
-      border: 1px solid #000000;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
+      flex: 1; padding: 7px; border-radius: 6px; border: 1px solid #000000;
+      font-weight: 700; font-size: 12px; cursor: pointer;
     }
 
     .ticket-btn-print { background-color: #000000; color: #ffffff; }
@@ -542,25 +321,16 @@
     @media print {
       body > :not(.ticket-modal.abierto) { display: none !important; }
       html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        width: auto !important;
-        height: auto !important;
+        margin: 0 !important; padding: 0 !important;
+        background: #ffffff !important; width: auto !important; height: auto !important;
       }
       .ticket-modal.abierto {
-        position: static !important;
-        display: block !important;
-        background: #ffffff !important;
-        padding: 0 !important;
-        margin: 0 !important;
+        position: static !important; display: block !important;
+        background: #ffffff !important; padding: 0 !important; margin: 0 !important;
       }
       .ticket-hoja {
-        max-width: 58mm !important;
-        width: 58mm !important;
-        padding: 2mm !important;
-        margin: 0 !important;
-        border-radius: 0 !important;
+        max-width: 58mm !important; width: 58mm !important;
+        padding: 2mm !important; margin: 0 !important; border-radius: 0 !important;
       }
       .ticket-controles { display: none !important; }
     }
@@ -590,24 +360,19 @@
         <button type="button" class="wheel-arrow" id="rueda-prev" aria-label="Anterior">‹</button>
         <div class="wheel-track" id="rueda-track">
           <button type="button" class="wheel-node active" data-view="3d">
-            <span class="node-dot"></span>
-            <span>OL 3D STUDIO</span>
+            <span class="node-dot"></span><span>OL 3D STUDIO</span>
           </button>
           <button type="button" class="wheel-node" data-view="general">
-            <span class="node-dot"></span>
-            <span>General</span>
+            <span class="node-dot"></span><span>General</span>
           </button>
           <button type="button" class="wheel-node" data-view="factura">
-            <span class="node-dot"></span>
-            <span>Factura y Ticket</span>
+            <span class="node-dot"></span><span>Factura y Ticket</span>
           </button>
           <button type="button" class="wheel-node" data-view="historial">
-            <span class="node-dot"></span>
-            <span>Historial</span>
+            <span class="node-dot"></span><span>Historial</span>
           </button>
           <button type="button" class="wheel-node" data-view="tasa-guia">
-            <span class="node-dot"></span>
-            <span>Tasa y Guía</span>
+            <span class="node-dot"></span><span>Tasa y Guía</span>
           </button>
         </div>
         <button type="button" class="wheel-arrow" id="rueda-next" aria-label="Siguiente">›</button>
@@ -694,7 +459,7 @@
         </section>
 
         <button type="button" class="btn-mas-opciones" id="btn-toggle-extra-3d">
-          <span>+ Insumos, merma, abono y gasto fijo</span>
+          <span>+ Insumos y gasto fijo</span>
           <span id="icono-extra-3d">▼</span>
         </button>
 
@@ -736,21 +501,11 @@
           </div>
 
           <div class="subgrupo-extra">
-            <div class="subgrupo-titulo">Otros, merma, abono y gasto fijo</div>
-            <div class="fila-2" style="margin-bottom:0.4rem;">
+            <div class="subgrupo-titulo">Otros y gasto fijo</div>
+            <div class="fila-2">
               <div class="campo">
                 <label for="td-otros">Otros / u ($)</label>
                 <input type="number" id="td-otros" step="0.01" min="0" value="0" />
-              </div>
-              <div class="campo">
-                <label for="td-merma">Merma (%)</label>
-                <input type="number" id="td-merma" step="1" min="0" max="100" value="5" />
-              </div>
-            </div>
-            <div class="fila-2">
-              <div class="campo">
-                <label for="td-abono">Abono cliente ($)</label>
-                <input type="number" id="td-abono" step="0.01" min="0" value="0" />
               </div>
               <div class="campo">
                 <label for="td-gasto-fijo">Gasto fijo ($)</label>
@@ -773,17 +528,9 @@
             <span>Total lote cliente</span>
             <div><strong id="td-res-total-cliente">$0.00</strong><span class="bs-tag" id="td-bs-total"></span></div>
           </div>
-          <div class="fila-resultado saldo">
-            <span>Saldo pendiente</span>
-            <div><strong id="td-res-saldo">$0.00</strong><span class="bs-tag" id="td-bs-saldo"></span></div>
-          </div>
           <div class="fila-resultado">
             <span>Ganancia lote</span>
             <div><strong id="td-res-ganancia-lote">$0.00</strong><span class="bs-tag" id="td-bs-gan-lote"></span></div>
-          </div>
-          <div class="fila-resultado">
-            <span>Punto de equilibrio</span>
-            <strong id="td-res-equilibrio">Sin gasto fijo</strong>
           </div>
         </section>
       </div>
@@ -830,26 +577,20 @@
         </div>
 
         <button type="button" class="btn-mas-opciones" id="btn-toggle-extra-gen">
-          <span>+ Abono y gasto fijo</span>
+          <span>+ Gasto fijo</span>
           <span id="icono-extra-gen">▼</span>
         </button>
 
         <div class="extra-desplegable" id="extra-gen">
-          <div class="fila-2">
-            <div class="campo">
-              <label for="gen-abono">Abono ($)</label>
-              <input type="number" id="gen-abono" step="0.01" min="0" value="0" />
-            </div>
-            <div class="campo">
-              <label for="gen-gasto-fijo">Gasto fijo ($)</label>
-              <input type="number" id="gen-gasto-fijo" step="0.01" min="0" value="0" />
-            </div>
+          <div class="campo">
+            <label for="gen-gasto-fijo">Gasto fijo ($)</label>
+            <input type="number" id="gen-gasto-fijo" step="0.01" min="0" value="0" />
           </div>
         </div>
 
         <section class="resultados">
           <div class="fila-resultado">
-            <span>Costo real / u</span>
+            <span>Costo / u</span>
             <div><strong id="gen-res-costo">$0.00</strong><span class="bs-tag" id="gen-bs-costo"></span></div>
           </div>
           <div class="fila-resultado destacada">
@@ -860,17 +601,9 @@
             <span>Total lote cliente</span>
             <div><strong id="gen-res-total-cliente">$0.00</strong><span class="bs-tag" id="gen-bs-total"></span></div>
           </div>
-          <div class="fila-resultado saldo">
-            <span>Saldo pendiente</span>
-            <div><strong id="gen-res-saldo">$0.00</strong><span class="bs-tag" id="gen-bs-saldo"></span></div>
-          </div>
           <div class="fila-resultado">
             <span>Ganancia lote</span>
             <div><strong id="gen-res-ganancia-lote">$0.00</strong><span class="bs-tag" id="gen-bs-gan-lote"></span></div>
-          </div>
-          <div class="fila-resultado">
-            <span>Punto de equilibrio</span>
-            <strong id="gen-res-equilibrio">Sin gasto fijo</strong>
           </div>
         </section>
       </div>
@@ -887,7 +620,7 @@
         <div class="resumen-area" style="margin-top: 0.2rem;">
           <label for="factura-activa-texto">Nota para el cliente</label>
           <div class="resumen-fila">
-            <textarea id="factura-activa-texto" class="input-oscuro" rows="6" readonly></textarea>
+            <textarea id="factura-activa-texto" class="input-oscuro" rows="5" readonly></textarea>
             <div class="botones-columna">
               <button type="button" id="btn-copiar-factura-activa" class="btn-copiar btn-cliente">Copiar nota</button>
               <button type="button" id="btn-whatsapp-activa" class="btn-copiar btn-whatsapp">Enviar WhatsApp</button>
@@ -944,7 +677,7 @@
         <div class="guia-grid">
           <div class="guia-card">
             <strong>Pantalla práctica:</strong>
-            <p>Deja arriba solo lo esencial; toca <em>+ Insumos, merma, abono y gasto fijo</em> cuando quieras añadir extras o adelantos.</p>
+            <p>Deja arriba solo lo esencial; toca <em>+ Insumos y gasto fijo</em> cuando quieras añadir extras.</p>
           </div>
           <div class="guia-card">
             <strong>Ticket en 1 hoja:</strong>
@@ -981,14 +714,6 @@
         <span>TOTAL BS:</span>
         <span id="tk-total-bs"></span>
       </div>
-      <div class="ticket-fila" id="tk-fila-abono" style="display:none;">
-        <span>ABONADO:</span>
-        <span id="tk-abono"></span>
-      </div>
-      <div class="ticket-fila" id="tk-fila-saldo" style="display:none;font-weight:700;">
-        <span>SALDO:</span>
-        <span id="tk-saldo"></span>
-      </div>
       <div class="ticket-linea"></div>
       <div class="ticket-centro" style="font-size:10px;margin-top:6px;">
         <div id="tk-contacto"></div>
@@ -1004,636 +729,327 @@
   <script>
     const $ = (id) => document.getElementById(id);
 
-    const MODOS_RUEDA = [
-      { id: "3d", label: "OL 3D STUDIO" },
-      { id: "general", label: "General" },
-      { id: "factura", label: "Factura y Ticket" },
-      { id: "historial", label: "Historial" },
-      { id: "tasa-guia", label: "Tasa y Guía" },
-    ];
-    let indiceRueda = 0;
-    let origenFactura = "3d";
+    const STORAGE_KEYS = {
+      tasa: "ol3d_tasa_bs_v1",
+      historial: "ol3d_historial_v1",
+      estado3d: "ol3d_estado_3d_v1",
+      estadoGen: "ol3d_estado_gen_v1"
+    };
 
-    function cambiarModoRueda(vistaId) {
-      const idx = MODOS_RUEDA.findIndex((m) => m.id === vistaId);
-      if (idx !== -1) indiceRueda = idx;
+    const fmtUSD = (n) => "$" + (Number.isFinite(n) ? n : 0).toFixed(2);
+    const fmtBs = (n) => {
+      const tasa = parseFloat($("tasa-bs")?.value) || 0;
+      const v = (Number.isFinite(n) ? n : 0) * tasa;
+      return "(Bs. " + v.toFixed(2).replace(".", ",") + ")";
+    };
+    const num = (id, def = 0) => {
+      const v = parseFloat($(id)?.value);
+      return Number.isFinite(v) ? v : def;
+    };
 
-      document.querySelectorAll(".wheel-node, .view").forEach((el) => el.classList.remove("active"));
-      const nodo = document.querySelector(`.wheel-node[data-view="${vistaId}"]`);
-      if (nodo) {
-        nodo.classList.add("active");
-        nodo.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-      const vista = $(`view-${vistaId}`);
-      if (vista) vista.classList.add("active");
+    function calc3D() {
+      const horas = num("td-horas", 0) + num("td-minutos", 0) / 60;
+      const tCosto = horas * num("td-tarifa-hora", 0);
+      const pesoRollo = Math.max(1, num("td-peso-rollo", 1000));
+      const fCosto = (num("td-precio-rollo", 0) / pesoRollo) * num("td-gramos-pieza", 0);
 
-      const actual = MODOS_RUEDA[indiceRueda] || MODOS_RUEDA[0];
-      if ($("rueda-indicador")) {
-        $("rueda-indicador").textContent = `Sección: ${actual.label}`;
-      }
-    }
+      const cantArg = Math.max(1, num("td-cant-argollas", 100));
+      const cArg = (num("td-costo-argollas", 0) / cantArg) * num("td-usadas-argollas", 0);
 
-    document.querySelectorAll(".wheel-node").forEach((nodo) => {
-      nodo.addEventListener("click", () => cambiarModoRueda(nodo.dataset.view));
-    });
+      const cantClk = Math.max(1, num("td-cant-clickers", 1));
+      const cClk = (num("td-costo-clickers", 0) / cantClk) * num("td-usadas-clickers", 0);
 
-    $("rueda-prev")?.addEventListener("click", () => {
-      indiceRueda = (indiceRueda - 1 + MODOS_RUEDA.length) % MODOS_RUEDA.length;
-      cambiarModoRueda(MODOS_RUEDA[indiceRueda].id);
-    });
-
-    $("rueda-next")?.addEventListener("click", () => {
-      indiceRueda = (indiceRueda + 1) % MODOS_RUEDA.length;
-      cambiarModoRueda(MODOS_RUEDA[indiceRueda].id);
-    });
-
-    $("rueda-track")?.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaY) > 10) {
-        e.preventDefault();
-        indiceRueda = e.deltaY > 0
-          ? (indiceRueda + 1) % MODOS_RUEDA.length
-          : (indiceRueda - 1 + MODOS_RUEDA.length) % MODOS_RUEDA.length;
-        cambiarModoRueda(MODOS_RUEDA[indiceRueda].id);
-      }
-    }, { passive: false });
-
-    function configurarDesplegable(btnId, panelId, iconoId) {
-      $(btnId)?.addEventListener("click", () => {
-        const panel = $(panelId);
-        const abierto = panel?.classList.toggle("abierto");
-        if ($(iconoId)) $(iconoId).textContent = abierto ? "▲" : "▼";
-      });
-    }
-    configurarDesplegable("btn-toggle-extra-3d", "extra-3d", "icono-extra-3d");
-    configurarDesplegable("btn-toggle-extra-gen", "extra-gen", "icono-extra-gen");
-
-    function setOrigenFactura(origen) {
-      origenFactura = origen;
-      $("origen-3d")?.classList.toggle("activo", origen === "3d");
-      $("origen-general")?.classList.toggle("activo", origen === "general");
-      sincronizarVistaFactura();
-    }
-
-    $("origen-3d")?.addEventListener("click", () => setOrigenFactura("3d"));
-    $("origen-general")?.addEventListener("click", () => setOrigenFactura("general"));
-
-    function moneda(valor) {
-      return `$${(Number.isFinite(valor) ? valor : 0).toFixed(2)}`;
-    }
-
-    function obtenerTasaActual() {
-      const t = parseFloat($("tasa-bs")?.value);
-      return Number.isFinite(t) && t > 0 ? t : 0;
-    }
-
-    function bsTexto(valorUsd) {
-      const tasa = obtenerTasaActual();
-      if (!tasa || !Number.isFinite(valorUsd)) return "";
-      const bs = valorUsd * tasa;
-      return `(Bs. ${bs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`;
-    }
-
-    function num(id, minimo = 0) {
-      const val = parseFloat($(id)?.value);
-      return Number.isFinite(val) ? Math.max(minimo, val) : minimo;
-    }
-
-    function entero(id, minimo = 0) {
-      const val = parseInt($(id)?.value, 10);
-      return Number.isFinite(val) ? Math.max(minimo, val) : minimo;
-    }
-
-    function fechaHoyClave() {
-      const hoy = new Date();
-      return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
-    }
-
-    function fechaHoyTexto() {
-      return new Date().toLocaleDateString("es-VE", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      });
-    }
-
-    const CLAVE_TASA_GUARDADA = "calc_tasa_diaria_v1";
-
-    function refrescarChipTasa(tasa) {
-      if ($("chip-tasa-header")) {
-        $("chip-tasa-header").textContent = tasa > 0 ? `Bs. ${tasa.toFixed(2)} / $` : "Tasa manual";
-      }
-    }
-
-    function guardarTasaLocal(tasa, fuente, fechaClave) {
-      try {
-        localStorage.setItem(CLAVE_TASA_GUARDADA, JSON.stringify({
-          tasa: Number(tasa.toFixed(2)),
-          fuente,
-          fechaClave,
-          actualizadoEn: fechaHoyTexto(),
-        }));
-      } catch {}
-    }
-
-    async function sincronizarTasaDiaria(forzar = false) {
-      const hoyClave = fechaHoyClave();
-      let guardado = null;
-      try {
-        guardado = JSON.parse(localStorage.getItem(CLAVE_TASA_GUARDADA) || "null");
-      } catch {}
-
-      if (guardado && Number.isFinite(guardado.tasa) && guardado.tasa > 0) {
-        if (!$("tasa-bs").value || !forzar) {
-          $("tasa-bs").value = guardado.tasa.toFixed(2);
-        }
-        $("tasa-estado-texto").textContent = `Tasa: Bs. ${guardado.tasa.toFixed(2)} / $`;
-        $("tasa-fecha-detalle").textContent = `${guardado.fuente || "Guardada"} · ${guardado.actualizadoEn || hoyClave}`;
-        refrescarChipTasa(guardado.tasa);
-        recalcularTodo();
-      }
-
-      if (!forzar && guardado && guardado.fechaClave === hoyClave) {
-        return;
-      }
-
-      $("tasa-fecha-detalle").textContent = "Consultando tasa...";
-      try {
-        const resp = await fetch("https://ve.dolarapi.com/v1/dolares/oficial", { cache: "no-store" });
-        if (!resp.ok) throw new Error("Red no disponible");
-        const data = await resp.json();
-        const promedio = parseFloat(data?.promedio ?? data?.venta ?? data?.compra);
-        if (Number.isFinite(promedio) && promedio > 0) {
-          $("tasa-bs").value = promedio.toFixed(2);
-          guardarTasaLocal(promedio, "BCV Oficial", hoyClave);
-          $("tasa-estado-texto").textContent = `Tasa: Bs. ${promedio.toFixed(2)} / $`;
-          $("tasa-fecha-detalle").textContent = `Hoy (${fechaHoyTexto()}) · BCV`;
-          refrescarChipTasa(promedio);
-          recalcularTodo();
-          return;
-        }
-        throw new Error("Dato inválido");
-      } catch {
-        const actual = obtenerTasaActual() || 50;
-        if (!guardado) {
-          $("tasa-bs").value = actual.toFixed(2);
-          guardarTasaLocal(actual, "Manual / Local", hoyClave);
-        }
-        const tasaMostrar = guardado?.tasa || actual;
-        $("tasa-estado-texto").textContent = `Tasa: Bs. ${tasaMostrar.toFixed(2)} / $`;
-        $("tasa-fecha-detalle").textContent = guardado?.actualizadoEn
-          ? `Guardada (${guardado.actualizadoEn}) · Editable`
-          : "Editable manualmente";
-        refrescarChipTasa(tasaMostrar);
-        recalcularTodo();
-      }
-    }
-
-    $("btn-actualizar-tasa")?.addEventListener("click", () => sincronizarTasaDiaria(true));
-    $("tasa-bs")?.addEventListener("input", () => {
-      const val = obtenerTasaActual();
-      if (val > 0) {
-        guardarTasaLocal(val, "Manual", fechaHoyClave());
-        $("tasa-estado-texto").textContent = `Tasa: Bs. ${val.toFixed(2)} / $`;
-        $("tasa-fecha-detalle").textContent = `Ajustada hoy (${fechaHoyTexto()})`;
-        refrescarChipTasa(val);
-      }
-      recalcularTodo();
-    });
-
-    let datosTicket3D = {};
-    let datosTicketGeneral = {};
-    let textoFactura3D = "";
-    let textoFacturaGeneral = "";
-    let textoInterno3D = "";
-    let textoInternoGeneral = "";
-
-    function abrirModalTicket(datos) {
-      $("tk-marca").textContent = datos.marca;
-      $("tk-sub").textContent = datos.subtitulo;
-      $("tk-fecha").textContent = fechaHoyTexto();
-      if (datos.cliente) {
-        $("tk-fila-cliente").style.display = "flex";
-        $("tk-cliente").textContent = datos.cliente;
-      } else {
-        $("tk-fila-cliente").style.display = "none";
-      }
-      $("tk-producto").textContent = datos.producto;
-      $("tk-cant").textContent = `Cant: ${datos.cantidad} und`;
-      $("tk-pu").textContent = `P/U: ${datos.precioUnitario}`;
-      $("tk-total").textContent = datos.totalPagar;
-      $("tk-total-bs").textContent = datos.totalBs || "—";
-
-      if (datos.tieneAbono) {
-        $("tk-fila-abono").style.display = "flex";
-        $("tk-abono").textContent = datos.abonoTexto;
-        $("tk-fila-saldo").style.display = "flex";
-        $("tk-saldo").textContent = datos.saldoTexto;
-      } else {
-        $("tk-fila-abono").style.display = "none";
-        $("tk-fila-saldo").style.display = "none";
-      }
-
-      $("tk-contacto").textContent = datos.contacto;
-
-      $("ticket-modal")?.classList.add("abierto");
-      $("ticket-modal")?.setAttribute("aria-hidden", "false");
-    }
-
-    function cerrarModalTicket() {
-      $("ticket-modal")?.classList.remove("abierto");
-      $("ticket-modal")?.setAttribute("aria-hidden", "true");
-    }
-
-    $("tk-btn-print")?.addEventListener("click", () => window.print());
-    $("tk-btn-close")?.addEventListener("click", cerrarModalTicket);
-    $("ticket-modal")?.addEventListener("click", (e) => {
-      if (e.target === $("ticket-modal")) cerrarModalTicket();
-    });
-
-    function sincronizarVistaFactura() {
-      if ($("factura-activa-texto")) {
-        $("factura-activa-texto").value = origenFactura === "general" ? textoFacturaGeneral : textoFactura3D;
-      }
-      if ($("interno-activo-texto")) {
-        $("interno-activo-texto").value = origenFactura === "general" ? textoInternoGeneral : textoInterno3D;
-      }
-    }
-
-    function recalcular3D() {
-      const producto = ($("td-producto")?.value || "Pieza 3D").trim() || "Pieza 3D";
-      const cliente = ($("td-cliente")?.value || "").trim();
-
-      const tarifaHora = num("td-tarifa-hora", 0);
-      const horas = num("td-horas", 0);
-      const minutos = num("td-minutos", 0);
-      const costoTiempoU = (horas + minutos / 60) * tarifaHora;
-
-      const precioRollo = num("td-precio-rollo", 0);
-      const pesoRollo = num("td-peso-rollo", 1);
-      const gramosPieza = num("td-gramos-pieza", 0);
-      const costoFilamentoU = (precioRollo / pesoRollo) * gramosPieza;
-
-      const costoArgollas = num("td-costo-argollas", 0);
-      const cantArgollas = entero("td-cant-argollas", 1);
-      const usadasArgollas = entero("td-usadas-argollas", 0);
-      const costoArgollasU = (costoArgollas / cantArgollas) * usadasArgollas;
-
-      const costoClickers = num("td-costo-clickers", 0);
-      const cantClickers = entero("td-cant-clickers", 1);
-      const usadasClickers = entero("td-usadas-clickers", 0);
-      const costoClickersU = (costoClickers / cantClickers) * usadasClickers;
-
-      const otrosU = num("td-otros", 0);
-      const mermaPct = Math.min(100, num("td-merma", 0));
-      const margen = num("td-margen", 0);
-      const unidades = entero("td-unidades", 1);
-      const descuentoPct = Math.min(100, num("td-descuento", 0));
-      const abono = num("td-abono", 0);
+      const otros = num("td-otros", 0);
       const gastoFijo = num("td-gasto-fijo", 0);
+      const unidades = Math.max(1, Math.floor(num("td-unidades", 1)));
+      const margen = Math.max(0, num("td-margen", 0)) / 100;
+      const desc = Math.min(100, Math.max(0, num("td-descuento", 0))) / 100;
 
-      $("sub-tiempo").textContent = moneda(costoTiempoU);
-      $("sub-filamento").textContent = moneda(costoFilamentoU);
-      $("sub-argollas").textContent = moneda(costoArgollasU);
-      $("sub-clickers").textContent = moneda(costoClickersU);
+      const costoUnit = tCosto + fCosto + cArg + cClk + otros + (gastoFijo / unidades);
+      const precioBaseUnit = costoUnit * (1 + margen);
+      const precioFinalUnit = precioBaseUnit * (1 - desc);
+      const totalLote = precioFinalUnit * unidades;
+      const gananciaLote = (precioFinalUnit - costoUnit) * unidades;
 
-      const costoVariableMerma = (costoTiempoU + costoFilamentoU + otrosU) * (1 + mermaPct / 100);
-      const costoRealU = costoVariableMerma + costoArgollasU + costoClickersU;
-      const precioBaseMargen = costoRealU * (1 + margen / 100);
-      const precioFinalU = precioBaseMargen * (1 - descuentoPct / 100);
-      const totalCliente = precioFinalU * unidades;
-      const saldoPendiente = Math.max(0, totalCliente - abono);
-      const gananciaU = precioFinalU - costoRealU;
-      const gananciaLote = gananciaU * unidades - gastoFijo;
+      $("sub-tiempo").textContent = fmtUSD(tCosto);
+      $("sub-filamento").textContent = fmtUSD(fCosto);
+      $("sub-argollas").textContent = fmtUSD(cArg);
+      $("sub-clickers").textContent = fmtUSD(cClk);
 
-      let equilibrio = "Sin gasto fijo";
-      if (gastoFijo > 0) {
-        equilibrio = gananciaU > 0 ? `${Math.ceil(gastoFijo / gananciaU)} und` : "Margen insuficiente";
-      }
+      $("td-res-costo").textContent = fmtUSD(costoUnit);
+      $("td-bs-costo").textContent = fmtBs(costoUnit);
+      $("td-res-precio").textContent = fmtUSD(precioFinalUnit);
+      $("td-bs-precio").textContent = fmtBs(precioFinalUnit);
+      $("td-res-total-cliente").textContent = fmtUSD(totalLote);
+      $("td-bs-total").textContent = fmtBs(totalLote);
+      $("td-res-ganancia-lote").textContent = fmtUSD(gananciaLote);
+      $("td-bs-gan-lote").textContent = fmtBs(gananciaLote);
 
-      $("td-res-costo").textContent = moneda(costoRealU);
-      $("td-res-precio").textContent = moneda(precioFinalU);
-      $("td-res-total-cliente").textContent = moneda(totalCliente);
-      $("td-res-saldo").textContent = moneda(saldoPendiente);
-      $("td-res-ganancia-lote").textContent = moneda(gananciaLote);
-      $("td-res-equilibrio").textContent = equilibrio;
-
-      $("td-bs-costo").textContent = bsTexto(costoRealU);
-      $("td-bs-precio").textContent = bsTexto(precioFinalU);
-      $("td-bs-total").textContent = bsTexto(totalCliente);
-      $("td-bs-saldo").textContent = bsTexto(saldoPendiente);
-      $("td-bs-gan-lote").textContent = bsTexto(gananciaLote);
-
-      const tasa = obtenerTasaActual();
-      const totalBsStr = tasa > 0
-        ? `Bs. ${(totalCliente * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-        : "";
-      const saldoBsStr = tasa > 0
-        ? `Bs. ${(saldoPendiente * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-        : "";
-
-      datosTicket3D = {
-        modo: "3d",
-        marca: "OL 3D STUDIO",
-        subtitulo: "Impresión 3D · Puerto Ordaz",
-        cliente,
-        producto,
-        cantidad: unidades,
-        precioUnitario: moneda(precioFinalU),
-        totalPagar: moneda(totalCliente),
-        totalBs: totalBsStr,
-        tieneAbono: abono > 0,
-        abonoTexto: `${moneda(abono)} ${bsTexto(abono)}`.trim(),
-        saldoTexto: `${moneda(saldoPendiente)} ${saldoBsStr ? `(${saldoBsStr})` : ""}`.trim(),
-        contacto: "@ol_studio3d · WA: 04249615302",
-        snapshot: {
-          "td-producto": producto,
-          "td-cliente": cliente,
-          "td-tarifa-hora": tarifaHora,
-          "td-horas": horas,
-          "td-minutos": minutos,
-          "td-precio-rollo": precioRollo,
-          "td-peso-rollo": pesoRollo,
-          "td-gramos-pieza": gramosPieza,
-          "td-costo-argollas": costoArgollas,
-          "td-cant-argollas": cantArgollas,
-          "td-usadas-argollas": usadasArgollas,
-          "td-costo-clickers": costoClickers,
-          "td-cant-clickers": cantClickers,
-          "td-usadas-clickers": usadasClickers,
-          "td-otros": otrosU,
-          "td-merma": mermaPct,
-          "td-margen": margen,
-          "td-unidades": unidades,
-          "td-descuento": descuentoPct,
-          "td-abono": abono,
-          "td-gasto-fijo": gastoFijo,
-        },
+      return {
+        origen: "OL 3D STUDIO",
+        subtitulo: "Impresión 3D Personalizada",
+        contacto: "@ol_studio3d · WA 0424-9615302",
+        producto: ($("td-producto").value || "Pieza 3D").trim(),
+        cliente: ($("td-cliente").value || "").trim(),
+        unidades,
+        costoUnit,
+        precioFinalUnit,
+        totalLote,
+        gananciaLote
       };
-
-      textoFactura3D =
-        `OL 3D STUDIO · Nota de Pedido\n` +
-        `Fecha: ${fechaHoyTexto()}` +
-        (cliente ? ` | Cliente: ${cliente}\n` : `\n`) +
-        `Detalle: ${producto}` +
-        (descuentoPct > 0 ? ` (Dto. ${descuentoPct}%)\n` : `\n`) +
-        `Cant: ${unidades} und | P/U: ${moneda(precioFinalU)}\n` +
-        `Total: ${moneda(totalCliente)}` +
-        (totalBsStr ? ` (${totalBsStr})\n` : `\n`) +
-        (abono > 0 ? `Abonado: ${moneda(abono)} | Saldo: ${moneda(saldoPendiente)}${saldoBsStr ? ` (${saldoBsStr})` : ""}\n` : ``) +
-        `@ol_studio3d · WhatsApp: 04249615302`;
-
-      textoInterno3D =
-        `[INTERNO OL 3D STUDIO] ${producto} (${unidades} und) · Merma: ${mermaPct}%\n` +
-        `Tiempo: ${moneda(costoTiempoU)} | Fil: ${moneda(costoFilamentoU)} | Arg: ${moneda(costoArgollasU)} | Clk: ${moneda(costoClickersU)} | Otros: ${moneda(otrosU)}\n` +
-        `Costo/u: ${moneda(costoRealU)} | Precio/u: ${moneda(precioFinalU)} | Total: ${moneda(totalCliente)} | Saldo: ${moneda(saldoPendiente)}\n` +
-        `Gan/u: ${moneda(gananciaU)} | Gan lote: ${moneda(gananciaLote)} | Eq: ${equilibrio}`;
     }
 
-    function recalcularGeneral() {
-      const producto = ($("gen-producto")?.value || "Producto").trim() || "Producto";
-      const cliente = ($("gen-cliente")?.value || "").trim();
-      const costoBase = num("gen-costo-base", 0);
-      const extraU = num("gen-extra", 0);
-      const margen = num("gen-margen", 0);
-      const unidades = entero("gen-unidades", 1);
-      const descuentoPct = Math.min(100, num("gen-descuento", 0));
-      const abono = num("gen-abono", 0);
+    function calcGeneral() {
+      const costoUnit = num("gen-costo-base", 0) + num("gen-extra", 0);
+      const unidades = Math.max(1, Math.floor(num("gen-unidades", 1)));
       const gastoFijo = num("gen-gasto-fijo", 0);
+      const costoTotalUnit = costoUnit + (gastoFijo / unidades);
+      const margen = Math.max(0, num("gen-margen", 0)) / 100;
+      const desc = Math.min(100, Math.max(0, num("gen-descuento", 0))) / 100;
 
-      const costoRealU = costoBase + extraU;
-      const precioBaseMargen = costoRealU * (1 + margen / 100);
-      const precioFinalU = precioBaseMargen * (1 - descuentoPct / 100);
-      const totalCliente = precioFinalU * unidades;
-      const saldoPendiente = Math.max(0, totalCliente - abono);
-      const gananciaU = precioFinalU - costoRealU;
-      const gananciaLote = gananciaU * unidades - gastoFijo;
+      const precioFinalUnit = costoTotalUnit * (1 + margen) * (1 - desc);
+      const totalLote = precioFinalUnit * unidades;
+      const gananciaLote = (precioFinalUnit - costoTotalUnit) * unidades;
 
-      let equilibrio = "Sin gasto fijo";
-      if (gastoFijo > 0) {
-        equilibrio = gananciaU > 0 ? `${Math.ceil(gastoFijo / gananciaU)} und` : "Margen insuficiente";
-      }
+      $("gen-res-costo").textContent = fmtUSD(costoTotalUnit);
+      $("gen-bs-costo").textContent = fmtBs(costoTotalUnit);
+      $("gen-res-precio").textContent = fmtUSD(precioFinalUnit);
+      $("gen-bs-precio").textContent = fmtBs(precioFinalUnit);
+      $("gen-res-total-cliente").textContent = fmtUSD(totalLote);
+      $("gen-bs-total").textContent = fmtBs(totalLote);
+      $("gen-res-ganancia-lote").textContent = fmtUSD(gananciaLote);
+      $("gen-bs-gan-lote").textContent = fmtBs(gananciaLote);
 
-      $("gen-res-costo").textContent = moneda(costoRealU);
-      $("gen-res-precio").textContent = moneda(precioFinalU);
-      $("gen-res-total-cliente").textContent = moneda(totalCliente);
-      $("gen-res-saldo").textContent = moneda(saldoPendiente);
-      $("gen-res-ganancia-lote").textContent = moneda(gananciaLote);
-      $("gen-res-equilibrio").textContent = equilibrio;
-
-      $("gen-bs-costo").textContent = bsTexto(costoRealU);
-      $("gen-bs-precio").textContent = bsTexto(precioFinalU);
-      $("gen-bs-total").textContent = bsTexto(totalCliente);
-      $("gen-bs-saldo").textContent = bsTexto(saldoPendiente);
-      $("gen-bs-gan-lote").textContent = bsTexto(gananciaLote);
-
-      const tasa = obtenerTasaActual();
-      const totalBsStr = tasa > 0
-        ? `Bs. ${(totalCliente * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-        : "";
-      const saldoBsStr = tasa > 0
-        ? `Bs. ${(saldoPendiente * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-        : "";
-
-      datosTicketGeneral = {
-        modo: "general",
-        marca: "OL 3D STUDIO",
-        subtitulo: "Cotización y Venta · Puerto Ordaz",
-        cliente,
-        producto,
-        cantidad: unidades,
-        precioUnitario: moneda(precioFinalU),
-        totalPagar: moneda(totalCliente),
-        totalBs: totalBsStr,
-        tieneAbono: abono > 0,
-        abonoTexto: `${moneda(abono)} ${bsTexto(abono)}`.trim(),
-        saldoTexto: `${moneda(saldoPendiente)} ${saldoBsStr ? `(${saldoBsStr})` : ""}`.trim(),
-        contacto: "WhatsApp: 04249615302",
-        snapshot: {
-          "gen-producto": producto,
-          "gen-cliente": cliente,
-          "gen-costo-base": costoBase,
-          "gen-extra": extraU,
-          "gen-margen": margen,
-          "gen-unidades": unidades,
-          "gen-descuento": descuentoPct,
-          "gen-abono": abono,
-          "gen-gasto-fijo": gastoFijo,
-        },
+      return {
+        origen: "SL TECH / GENERAL",
+        subtitulo: "Accesorios y Productos",
+        contacto: "WA 0424-9615302",
+        producto: ($("gen-producto").value || "Producto").trim(),
+        cliente: ($("gen-cliente").value || "").trim(),
+        unidades,
+        costoUnit: costoTotalUnit,
+        precioFinalUnit,
+        totalLote,
+        gananciaLote
       };
-
-      textoFacturaGeneral =
-        `Nota de Venta\n` +
-        `Fecha: ${fechaHoyTexto()}` +
-        (cliente ? ` | Cliente: ${cliente}\n` : `\n`) +
-        `Producto: ${producto}` +
-        (descuentoPct > 0 ? ` (Dto. ${descuentoPct}%)\n` : `\n`) +
-        `Cant: ${unidades} und | P/U: ${moneda(precioFinalU)}\n` +
-        `Total: ${moneda(totalCliente)}` +
-        (totalBsStr ? ` (${totalBsStr})\n` : `\n`) +
-        (abono > 0 ? `Abonado: ${moneda(abono)} | Saldo: ${moneda(saldoPendiente)}${saldoBsStr ? ` (${saldoBsStr})` : ""}\n` : ``) +
-        `WhatsApp: 04249615302`;
-
-      textoInternoGeneral =
-        `[INTERNO] ${producto} (${unidades} und)\n` +
-        `Costo/u: ${moneda(costoRealU)} | Precio/u: ${moneda(precioFinalU)} | Total: ${moneda(totalCliente)} | Saldo: ${moneda(saldoPendiente)}\n` +
-        `Gan/u: ${moneda(gananciaU)} | Gan lote: ${moneda(gananciaLote)} | Eq: ${equilibrio}`;
     }
 
-    function recalcularTodo() {
-      recalcular3D();
-      recalcularGeneral();
-      sincronizarVistaFactura();
+    let origenActivo = "3d";
+
+    function actualizarResumen() {
+      const d3 = calc3D();
+      const dg = calcGeneral();
+      const d = origenActivo === "3d" ? d3 : dg;
+      const tasa = parseFloat($("tasa-bs")?.value) || 0;
+      const totalBs = (d.totalLote * tasa).toFixed(2).replace(".", ",");
+
+      const lineasCliente = [
+        `${d.origen}`,
+        d.cliente ? `Cliente: ${d.cliente}` : null,
+        `Producto: ${d.producto} (x${d.unidades})`,
+        `Precio unitario: ${fmtUSD(d.precioFinalUnit)}`,
+        `Total: ${fmtUSD(d.totalLote)} (Bs. ${totalBs})`
+      ].filter(Boolean);
+
+      $("factura-activa-texto").value = lineasCliente.join("\n");
+
+      $("interno-activo-texto").value = [
+        `[${d.origen}] ${d.producto} x${d.unidades}`,
+        `Costo/u: ${fmtUSD(d.costoUnit)} | Precio/u: ${fmtUSD(d.precioFinalUnit)}`,
+        `Total lote: ${fmtUSD(d.totalLote)} | Ganancia lote: ${fmtUSD(d.gananciaLote)}`
+      ].join("\n");
+
+      $("chip-tasa-header").textContent = `Bs. ${tasa.toFixed(2).replace(".", ",")} / $`;
     }
 
-    document.querySelectorAll("#view-3d input, #view-general input").forEach((inp) => {
-      inp.addEventListener("input", recalcularTodo);
-      inp.addEventListener("change", recalcularTodo);
-    });
+    function setVista(viewName) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      $(`view-${viewName}`)?.classList.add("active");
 
-    async function copiarTexto(texto, btn) {
-      if (!texto) return;
-      try {
-        await navigator.clipboard.writeText(texto);
-        const original = btn.textContent;
-        btn.textContent = "¡Copiado!";
-        setTimeout(() => { btn.textContent = original; }, 1400);
-      } catch {
-        alert("No se pudo copiar automáticamente.");
-      }
+      document.querySelectorAll(".wheel-node").forEach((btn) => {
+        const activa = btn.dataset.view === viewName;
+        btn.classList.toggle("active", activa);
+        if (activa) {
+          $("rueda-indicador").textContent = `Sección: ${btn.textContent.trim()}`;
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
     }
-
-    function enviarWhatsAppTexto(texto) {
-      if (!texto) return;
-      const url = `https://wa.me/584249615302?text=${encodeURIComponent(texto)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    $("btn-copiar-factura-activa")?.addEventListener("click", (e) => {
-      copiarTexto($("factura-activa-texto")?.value || "", e.currentTarget);
-    });
-    $("btn-whatsapp-activa")?.addEventListener("click", () => {
-      enviarWhatsAppTexto($("factura-activa-texto")?.value || "");
-    });
-    $("btn-copiar-interno-activo")?.addEventListener("click", (e) => {
-      copiarTexto($("interno-activo-texto")?.value || "", e.currentTarget);
-    });
-    $("btn-imprimir-activa")?.addEventListener("click", () => {
-      abrirModalTicket(origenFactura === "general" ? datosTicketGeneral : datosTicket3D);
-    });
-
-    const CLAVE_HISTORIAL = "calc_historial_tickets_v1";
 
     function leerHistorial() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(CLAVE_HISTORIAL) || "[]");
-        return Array.isArray(arr) ? arr : [];
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.historial) || "[]"); }
+      catch { return []; }
     }
 
-    function escribirHistorial(arr) {
-      try {
-        localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(arr.slice(0, 20)));
-      } catch {}
+    function guardarHistorial(lista) {
+      localStorage.setItem(STORAGE_KEYS.historial, JSON.stringify(lista));
+      renderHistorial();
     }
 
-    function renderizarHistorial() {
-      const lista = $("historial-lista");
-      if (!lista) return;
-      const items = leerHistorial();
-      if (!items.length) {
-        lista.innerHTML = `<small style="color:#64748b;">Sin registros guardados aún.</small>`;
+    function renderHistorial() {
+      const lista = leerHistorial();
+      const cont = $("historial-lista");
+      if (!lista.length) {
+        cont.innerHTML = `<div class="guia-card"><p>No hay cotizaciones guardadas todavía.</p></div>`;
         return;
       }
-
-      lista.innerHTML = "";
-      items.forEach((item, idx) => {
-        const div = document.createElement("div");
-        div.className = "historial-item";
-
-        const meta = document.createElement("div");
-        meta.className = "historial-meta";
-        const titulo = document.createElement("strong");
-        titulo.textContent = `${item.producto} · ${item.cantidad} und (${item.totalPagar})`;
-        const sub = document.createElement("small");
-        sub.textContent = `${item.marca}${item.cliente ? ` · ${item.cliente}` : ""} · ${item.fecha}`;
-        meta.append(titulo, sub);
-
-        const acciones = document.createElement("div");
-        acciones.className = "historial-acciones";
-
-        const btnCargar = document.createElement("button");
-        btnCargar.type = "button";
-        btnCargar.className = "btn-hist";
-        btnCargar.textContent = "Cargar";
-        btnCargar.addEventListener("click", () => {
-          const modo = item.modo === "general" ? "general" : "3d";
-          setOrigenFactura(modo);
-          cambiarModoRueda(modo);
-          if (item.snapshot) {
-            Object.entries(item.snapshot).forEach(([idCampo, val]) => {
-              if ($(idCampo)) $(idCampo).value = val;
-            });
-            recalcularTodo();
-          }
-        });
-
-        const btnTicket = document.createElement("button");
-        btnTicket.type = "button";
-        btnTicket.className = "btn-hist";
-        btnTicket.textContent = "Ticket";
-        btnTicket.addEventListener("click", () => abrirModalTicket(item));
-
-        const btnBorrar = document.createElement("button");
-        btnBorrar.type = "button";
-        btnBorrar.className = "btn-hist peligro";
-        btnBorrar.textContent = "X";
-        btnBorrar.addEventListener("click", () => {
-          const actual = leerHistorial();
-          actual.splice(idx, 1);
-          escribirHistorial(actual);
-          renderizarHistorial();
-        });
-
-        acciones.append(btnCargar, btnTicket, btnBorrar);
-        div.append(meta, acciones);
-        lista.append(div);
-      });
+      cont.innerHTML = lista.map((item, idx) => `
+        <div class="historial-item">
+          <div class="historial-meta">
+            <strong>${item.producto} (x${item.unidades}) · ${fmtUSD(item.totalLote)}</strong>
+            <small>${item.origen} · ${item.fecha}${item.cliente ? " · " + item.cliente : ""}</small>
+          </div>
+          <div class="historial-acciones">
+            <button type="button" class="btn-hist" data-copiar-idx="${idx}">Copiar</button>
+            <button type="button" class="btn-hist peligro" data-del-idx="${idx}">Borrar</button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function guardarEnHistorial(datos, btn) {
-      const items = leerHistorial();
-      items.unshift({
-        ...datos,
-        fecha: fechaHoyTexto(),
-      });
-      escribirHistorial(items);
-      renderizarHistorial();
-      if (btn) {
-        const orig = btn.textContent;
-        btn.textContent = "¡Guardado!";
-        setTimeout(() => { btn.textContent = orig; }, 1300);
+    async function cargarTasaBCV() {
+      $("tasa-estado-texto").textContent = "Consultando...";
+      try {
+        const res = await fetch("https://ve.dolarapi.com/v1/dolares/oficial");
+        if (!res.ok) throw new Error("Red");
+        const data = await res.json();
+        if (data?.promedio) {
+          $("tasa-bs").value = Number(data.promedio).toFixed(2);
+          localStorage.setItem(STORAGE_KEYS.tasa, $("tasa-bs").value);
+          $("tasa-estado-texto").textContent = "Actualizada";
+          $("tasa-fecha-detalle").textContent = new Date().toLocaleDateString("es-VE");
+          actualizarResumen();
+          return;
+        }
+        throw new Error("Dato");
+      } catch {
+        $("tasa-estado-texto").textContent = "Manual / Guardada";
+        $("tasa-fecha-detalle").textContent = "Puedes editarla aquí";
       }
     }
 
-    $("btn-guardar-activa")?.addEventListener("click", (e) => {
-      guardarEnHistorial(origenFactura === "general" ? datosTicketGeneral : datosTicket3D, e.currentTarget);
-    });
-    $("btn-limpiar-historial")?.addEventListener("click", () => {
-      escribirHistorial([]);
-      renderizarHistorial();
-    });
+    document.addEventListener("DOMContentLoaded", () => {
+      const tasaGuardada = localStorage.getItem(STORAGE_KEYS.tasa);
+      if (tasaGuardada) $("tasa-bs").value = tasaGuardada;
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      document.querySelectorAll(".wheel-node").forEach((btn) => {
+        btn.addEventListener("click", () => setVista(btn.dataset.view));
       });
-    }
 
-    recalcularTodo();
-    renderizarHistorial();
-    sincronizarTasaDiaria(false);
+      $("rueda-prev").addEventListener("click", () => {
+        const nodes = [...document.querySelectorAll(".wheel-node")];
+        const i = nodes.findIndex((n) => n.classList.contains("active"));
+        setVista(nodes[(i - 1 + nodes.length) % nodes.length].dataset.view);
+      });
+
+      $("rueda-next").addEventListener("click", () => {
+        const nodes = [...document.querySelectorAll(".wheel-node")];
+        const i = nodes.findIndex((n) => n.classList.contains("active"));
+        setVista(nodes[(i + 1) % nodes.length].dataset.view);
+      });
+
+      $("btn-toggle-extra-3d").addEventListener("click", () => {
+        const box = $("extra-3d");
+        const abierto = box.classList.toggle("abierto");
+        $("icono-extra-3d").textContent = abierto ? "▲" : "▼";
+      });
+
+      $("btn-toggle-extra-gen").addEventListener("click", () => {
+        const box = $("extra-gen");
+        const abierto = box.classList.toggle("abierto");
+        $("icono-extra-gen").textContent = abierto ? "▲" : "▼";
+      });
+
+      $("origen-3d").addEventListener("click", () => {
+        origenActivo = "3d";
+        $("origen-3d").classList.add("activo");
+        $("origen-general").classList.remove("activo");
+        actualizarResumen();
+      });
+
+      $("origen-general").addEventListener("click", () => {
+        origenActivo = "general";
+        $("origen-general").classList.add("activo");
+        $("origen-3d").classList.remove("activo");
+        actualizarResumen();
+      });
+
+      document.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          if (inp.id === "tasa-bs") localStorage.setItem(STORAGE_KEYS.tasa, inp.value);
+          actualizarResumen();
+        });
+      });
+
+      $("btn-copiar-factura-activa").addEventListener("click", () => {
+        navigator.clipboard?.writeText($("factura-activa-texto").value);
+      });
+
+      $("btn-copiar-interno-activo").addEventListener("click", () => {
+        navigator.clipboard?.writeText($("interno-activo-texto").value);
+      });
+
+      $("btn-whatsapp-activa").addEventListener("click", () => {
+        const txt = encodeURIComponent($("factura-activa-texto").value);
+        window.open(`https://wa.me/584249615302?text=${txt}`, "_blank");
+      });
+
+      $("btn-imprimir-activa").addEventListener("click", () => {
+        const d = origenActivo === "3d" ? calc3D() : calcGeneral();
+        const tasa = parseFloat($("tasa-bs")?.value) || 0;
+        $("tk-marca").textContent = d.origen;
+        $("tk-sub").textContent = d.subtitulo;
+        $("tk-fecha").textContent = new Date().toLocaleDateString("es-VE");
+        if (d.cliente) {
+          $("tk-fila-cliente").style.display = "flex";
+          $("tk-cliente").textContent = d.cliente;
+        } else {
+          $("tk-fila-cliente").style.display = "none";
+        }
+        $("tk-producto").textContent = d.producto;
+        $("tk-cant").textContent = `${d.unidades} ud`;
+        $("tk-pu").textContent = `${fmtUSD(d.precioFinalUnit)} c/u`;
+        $("tk-total").textContent = fmtUSD(d.totalLote);
+        $("tk-total-bs").textContent = "Bs. " + (d.totalLote * tasa).toFixed(2).replace(".", ",");
+        $("tk-contacto").textContent = d.contacto;
+        $("ticket-modal").classList.add("abierto");
+      });
+
+      $("tk-btn-print").addEventListener("click", () => window.print());
+      $("tk-btn-close").addEventListener("click", () => $("ticket-modal").classList.remove("abierto"));
+
+      $("btn-guardar-activa").addEventListener("click", () => {
+        const d = origenActivo === "3d" ? calc3D() : calcGeneral();
+        const lista = leerHistorial();
+        lista.unshift({
+          ...d,
+          fecha: new Date().toLocaleString("es-VE", { dateStyle: "short", timeStyle: "short" })
+        });
+        guardarHistorial(lista.slice(0, 30));
+        setVista("historial");
+      });
+
+      $("historial-lista").addEventListener("click", (e) => {
+        const copyIdx = e.target.dataset.copiarIdx;
+        const delIdx = e.target.dataset.delIdx;
+        const lista = leerHistorial();
+        if (copyIdx !== undefined) {
+          const item = lista[Number(copyIdx)];
+          if (item) navigator.clipboard?.writeText(`${item.producto} x${item.unidades} - Total: ${fmtUSD(item.totalLote)}`);
+        }
+        if (delIdx !== undefined) {
+          lista.splice(Number(delIdx), 1);
+          guardarHistorial(lista);
+        }
+      });
+
+      $("btn-limpiar-historial").addEventListener("click", () => guardarHistorial([]));
+      $("btn-actualizar-tasa").addEventListener("click", cargarTasaBCV);
+
+      renderHistorial();
+      actualizarResumen();
+      if (!tasaGuardada) cargarTasaBCV();
+    });
   </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "ol3d-calc-v1";
+const CACHE_NAME = "v20261217163028";
 const ARCHIVOS_CACHE = [
   "./",
   "./index.html",
