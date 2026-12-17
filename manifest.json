@@ -1,15 +1,19 @@
 {
   "name": "Calculadora OL 3D STUDIO",
   "short_name": "OL 3D Calc",
+  "description": "Calculadora de costos y cotizaciones para OL 3D STUDIO y SL TECH",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
   "icons": [
     {
       "src": "icon-222.png",
       "sizes": "222x222",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

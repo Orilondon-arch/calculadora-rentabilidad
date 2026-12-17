@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculadora OL 3D STUDIO · Práctica</title>
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Calculadora OL 3D STUDIO</title>
+  <meta name="theme-color" content="#090d16" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
@@ -16,24 +17,26 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    button, input, textarea { outline: none; }
-
-    button:focus, input:focus, textarea:focus, button:active {
-      outline: none;
-      box-shadow: none;
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: #090d16;
+      color: #f8fafc;
+      overscroll-behavior-y: none;
     }
+
+    body {
+      padding: calc(0.65rem + env(safe-area-inset-top)) calc(0.65rem + env(safe-area-inset-right)) calc(1.8rem + env(safe-area-inset-bottom)) calc(0.65rem + env(safe-area-inset-left));
+      background-image: radial-gradient(circle at top, #172554 0%, #0f172a 58%, #090d16 100%);
+      background-repeat: no-repeat;
+    }
+
+    button, input, textarea { outline: none; }
 
     button:focus-visible, input:focus-visible, textarea:focus-visible {
       outline: 2px solid #38bdf8;
       outline-offset: 1px;
-    }
-
-    body {
-      margin: 0;
-      padding: 0.65rem 0.65rem 1.8rem;
-      background: radial-gradient(circle at top, #172554 0%, #0f172a 58%, #090d16 100%);
-      color: #f8fafc;
-      min-height: 100vh;
     }
 
     .contenedor { max-width: 720px; margin: 0 auto; }
@@ -156,13 +159,13 @@
     .campo { display: flex; flex-direction: column; gap: 0.16rem; }
 
     .campo label, .resumen-area label {
-      font-size: 0.69rem; font-weight: 600; color: #cbd5e1; line-height: 1.15;
+      font-size: 0.7rem; font-weight: 600; color: #cbd5e1; line-height: 1.15;
     }
 
     input, textarea {
-      width: 100%; padding: 0.4rem 0.5rem; border-radius: 7px;
+      width: 100%; padding: 0.42rem 0.5rem; border-radius: 7px;
       border: 1px solid #334155; background-color: #1e293b;
-      color: #f8fafc; font-size: 0.82rem;
+      color: #f8fafc; font-size: 16px;
     }
 
     .input-oscuro { background-color: #0f172a; }
@@ -226,7 +229,7 @@
 
     .btn-copiar {
       background-color: #2563eb; color: #ffffff; border: none;
-      border-radius: 8px; padding: 0.48rem 0.6rem; font-size: 0.75rem;
+      border-radius: 8px; padding: 0.5rem 0.6rem; font-size: 0.76rem;
       font-weight: 700; cursor: pointer;
     }
 
@@ -247,7 +250,7 @@
 
     .btn-origen {
       background-color: #0f172a; color: #cbd5e1; border: 1px solid #334155;
-      border-radius: 8px; padding: 0.4rem 0.55rem; font-size: 0.74rem;
+      border-radius: 8px; padding: 0.42rem 0.55rem; font-size: 0.75rem;
       font-weight: 700; cursor: pointer;
     }
 
@@ -269,7 +272,7 @@
 
     .btn-hist {
       background-color: #334155; color: #f8fafc; border: none;
-      border-radius: 6px; padding: 0.32rem 0.5rem; font-size: 0.71rem;
+      border-radius: 6px; padding: 0.35rem 0.52rem; font-size: 0.72rem;
       font-weight: 700; cursor: pointer;
     }
 
@@ -348,13 +351,12 @@
         />
         <div>
           <h1>Calculadora OL 3D STUDIO</h1>
-          <p>Rápida y práctica para teléfono</p>
+          <p>App de cotización</p>
         </div>
       </div>
       <div class="chip-tasa" id="chip-tasa-header">Bs. -- / $</div>
     </header>
 
-    <!-- RUEDA DE MENÚ -->
     <section class="wheel-dock">
       <div class="wheel-controls">
         <button type="button" class="wheel-arrow" id="rueda-prev" aria-label="Anterior">‹</button>
@@ -383,7 +385,6 @@
       </div>
     </section>
 
-    <!-- 1. OL 3D STUDIO -->
     <section id="view-3d" class="view active">
       <div class="panel-principal">
         <div class="bloque">
@@ -536,7 +537,6 @@
       </div>
     </section>
 
-    <!-- 2. CALCULADORA GENERAL -->
     <section id="view-general" class="view">
       <div class="panel-principal">
         <div class="bloque">
@@ -609,7 +609,6 @@
       </div>
     </section>
 
-    <!-- 3. FACTURA Y TICKET -->
     <section id="view-factura" class="view">
       <div class="panel-principal">
         <div class="selector-origen">
@@ -640,7 +639,6 @@
       </div>
     </section>
 
-    <!-- 4. HISTORIAL -->
     <section id="view-historial" class="view">
       <div class="panel-principal">
         <div class="bloque-header">
@@ -651,7 +649,6 @@
       </div>
     </section>
 
-    <!-- 5. TASA Y GUÍA -->
     <section id="view-tasa-guia" class="view">
       <div class="panel-principal">
         <div class="bloque">
@@ -688,7 +685,6 @@
     </section>
   </main>
 
-  <!-- MODAL TICKET -->
   <div id="ticket-modal" class="ticket-modal" aria-hidden="true">
     <div class="ticket-hoja">
       <div class="ticket-centro">
@@ -731,9 +727,7 @@
 
     const STORAGE_KEYS = {
       tasa: "ol3d_tasa_bs_v1",
-      historial: "ol3d_historial_v1",
-      estado3d: "ol3d_estado_3d_v1",
-      estadoGen: "ol3d_estado_gen_v1"
+      historial: "ol3d_historial_v1"
     };
 
     const fmtUSD = (n) => "$" + (Number.isFinite(n) ? n : 0).toFixed(2);
@@ -766,8 +760,7 @@
       const desc = Math.min(100, Math.max(0, num("td-descuento", 0))) / 100;
 
       const costoUnit = tCosto + fCosto + cArg + cClk + otros + (gastoFijo / unidades);
-      const precioBaseUnit = costoUnit * (1 + margen);
-      const precioFinalUnit = precioBaseUnit * (1 - desc);
+      const precioFinalUnit = costoUnit * (1 + margen) * (1 - desc);
       const totalLote = precioFinalUnit * unidades;
       const gananciaLote = (precioFinalUnit - costoUnit) * unidades;
 
@@ -1049,6 +1042,10 @@
       renderHistorial();
       actualizarResumen();
       if (!tasaGuardada) cargarTasaBCV();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
     });
   </script>
 </body>
