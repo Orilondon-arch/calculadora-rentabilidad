@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Rentabilidad · OL 3D STUDIO & General</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.25rem 1rem 2.5rem;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .contenedor {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .encabezado {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .icono-pequeno {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      max-width: 48px;
+      min-height: 48px;
+      max-height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid #475569;
+    }
+
+    .encabezado h1 {
+      margin: 0;
+      font-size: 1.22rem;
+      color: #ffffff;
+    }
+
+    .encabezado p {
+      margin: 0.2rem 0 0;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    .wheel-dock {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .wheel-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .wheel-arrow {
+      width: 38px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wheel-arrow:hover {
+      background-color: #334155;
+    }
+
+    .wheel-track {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 0.15rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .wheel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wheel-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1rem;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background-color: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .wheel-node .node-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #64748b;
+    }
+
+    .wheel-node.active {
+      background-color: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .wheel-node.active .node-dot {
+      background-color: #5eead4;
+    }
+
+    .wheel-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #334155;
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+    }
+
+    .wheel-status span {
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .wheel-status small {
+      color: #94a3b8;
+    }
+
+    /* BARRA DE TASA DIARIA */
+    .tasa-bar {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-left: 4px solid #38bdf8;
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .tasa-info strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    .tasa-info small {
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    .tasa-controles {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tasa-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 0.25rem 0.55rem;
+    }
+
+    .tasa-input-wrap label {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .tasa-input-wrap input {
+      width: 84px;
+      padding: 0.32rem 0.4rem;
+      font-size: 0.86rem;
+      background: transparent;
+      border: none;
+      color: #5eead4;
+      font-weight: 700;
+    }
+
+    .btn-mini {
+      background-color: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background-color: #475569;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .panel-principal {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 1.35rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .bloque {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .bloque-tiempo    { border-left: 4px solid #ec4899; }
+    .bloque-filamento { border-left: 4px solid #38bdf8; }
+    .bloque-argollas  { border-left: 4px solid #14b8a6; }
+    .bloque-clickers  { border-left: 4px solid #a855f7; }
+    .bloque-otros     { border-left: 4px solid #f59e0b; }
+
+    .bloque-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .bloque-header h2 {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .subtotal-pill {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      background-color: #1e293b;
+      color: #5eead4;
+      border: 1px solid #334155;
+    }
+
+    .fila-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .fila-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .fila-2,
+      .fila-3 {
+        grid-template-columns: 1fr;
+      }
+      .wheel-track {
+        justify-content: flex-start;
+      }
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .campo label,
+    .resumen-area label {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.62rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-size: 0.9rem;
+    }
+
+    .input-oscuro {
+      background-color: #0f172a;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    .resultados {
+      margin-top: 1.1rem;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .fila-resultado {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.32rem 0;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .fila-resultado:last-child {
+      border-bottom: none;
+    }
+
+    .fila-resultado span {
+      color: #94a3b8;
+    }
+
+    .fila-resultado strong {
+      color: #5eead4;
+      font-size: 0.96rem;
+    }
+
+    .fila-resultado .bs-tag {
+      color: #93c5fd;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-left: 0.35rem;
+    }
+
+    .fila-resultado.destacada strong {
+      color: #38bdf8;
+      font-size: 1.06rem;
+    }
+
+    .resumen-area {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .resumen-fila {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+    }
+
+    .botones-columna {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 560px) {
+      .resumen-fila {
+        flex-direction: column;
+      }
+      .botones-columna {
+        flex-direction: row;
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .botones-columna button {
+        flex: 1;
+      }
+    }
+
+    .btn-copiar {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-copiar:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-cliente {
+      background-color: #0d9488;
+    }
+
+    .btn-cliente:hover {
+      background-color: #0f766e;
+    }
+
+    .btn-imprimir {
+      background-color: #7c3aed;
+    }
+
+    .btn-imprimir:hover {
+      background-color: #6d28d9;
+    }
+
+    .btn-guardar {
+      background-color: #d97706;
+    }
+
+    .btn-guardar:hover {
+      background-color: #b45309;
+    }
+
+    /* HISTORIAL RÁPIDO */
+    .historial-panel {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 1.2rem 1.35rem;
+    }
+
+    .historial-lista {
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .historial-item {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .historial-meta strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    .historial-meta small {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .historial-acciones {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-hist {
+      background-color: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 7px;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-hist:hover {
+      background-color: #475569;
+    }
+
+    .btn-hist.peligro {
+      background-color: #7f1d1d;
+      color: #fecaca;
+    }
+
+    /* MODAL DEL TICKET */
+    .ticket-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(2, 6, 23, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 60;
+    }
+
+    .ticket-modal.abierto {
+      display: flex;
+    }
+
+    .ticket-hoja {
+      background-color: #ffffff;
+      color: #000000;
+      font-family: "Courier New", Courier, monospace;
+      width: 100%;
+      max-width: 265px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .ticket-centro {
+      text-align: center;
+    }
+
+    .ticket-marca {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .ticket-sub {
+      margin: 2px 0 6px;
+      font-size: 10px;
+    }
+
+    .ticket-linea {
+      border-top: 1px dashed #000000;
+      margin: 6px 0;
+    }
+
+    .ticket-fila {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 3px 0;
+    }
+
+    .ticket-total {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .ticket-controles {
+      margin-top: 12px;
+      display: flex;
+      gap: 6px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .ticket-controles button {
+      flex: 1;
+      padding: 7px;
+      border-radius: 6px;
+      border: 1px solid #000000;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .ticket-btn-print {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .ticket-btn-close {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    @media print {
+      body > :not(.ticket-modal.abierto) {
+        display: none !important;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: auto !important;
+        height: auto !important;
+      }
+      .ticket-modal.abierto {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .ticket-hoja {
+        max-width: 58mm !important;
+        width: 58mm !important;
+        padding: 2mm !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+      }
+      .ticket-controles {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <img
+        src="icon-222.png"
+        alt="Icono de la calculadora"
+        class="icono-pequeno"
+        onerror="this.style.display='none'"
+      />
+      <div>
+        <h1>Calculadora de Rentabilidad</h1>
+        <p>Costos, descuento por lote, tasa diaria automática, facturas e historial.</p>
+      </div>
+    </header>
+
+    <!-- RUEDA DE NAVEGACIÓN -->
+    <section class="wheel-dock">
+      <div class="wheel-controls">
+        <button type="button" class="wheel-arrow" id="rueda-prev" aria-label="Anterior">‹</button>
+        <div class="wheel-track" id="rueda-track">
+          <button type="button" class="wheel-node active" data-view="3d">
+            <span class="node-dot"></span>
+            <span>OL 3D STUDIO (Mi Taller)</span>
+          </button>
+          <button type="button" class="wheel-node" data-view="general">
+            <span class="node-dot"></span>
+            <span>Calculadora General</span>
+          </button>
+        </div>
+        <button type="button" class="wheel-arrow" id="rueda-next" aria-label="Siguiente">›</button>
+      </div>
+      <div class="wheel-status">
+        <span id="rueda-indicador">Modo activo: OL 3D STUDIO (Mi Taller)</span>
+        <small>Gira la rueda o toca un modo para cambiar</small>
+      </div>
+    </section>
+
+    <!-- BARRA DE TASA DE CAMBIO DIARIA -->
+    <section class="tasa-bar">
+      <div class="tasa-info">
+        <strong id="tasa-estado-texto">Tasa diaria: cargando...</strong>
+        <small id="tasa-fecha-detalle">Actualización automática 1 vez al día</small>
+      </div>
+      <div class="tasa-controles">
+        <div class="tasa-input-wrap">
+          <label for="tasa-bs">Bs / $:</label>
+          <input type="number" id="tasa-bs" step="0.01" min="0" value="50.00" />
+        </div>
+        <button type="button" id="btn-actualizar-tasa" class="btn-mini">Actualizar hoy</button>
+      </div>
+    </section>
+
+    <!-- VISTA 1: OL 3D STUDIO -->
+    <section id="view-3d" class="view active">
+      <div class="panel-principal">
+        <div class="bloque" style="padding: 0.85rem 1rem;">
+          <div class="fila-2">
+            <div class="campo">
+              <label for="td-producto">Pieza o pedido 3D</label>
+              <input type="text" id="td-producto" value="Llavero / Fidget personalizado" />
+            </div>
+            <div class="campo">
+              <label for="td-cliente">Cliente (opcional para factura)</label>
+              <input type="text" id="td-cliente" placeholder="Ej: María Pérez" />
+            </div>
+          </div>
+        </div>
+
+        <section class="bloque bloque-tiempo">
+          <div class="bloque-header">
+            <h2>1. Tiempo de impresora (Bambu Lab A1)</h2>
+            <span class="subtotal-pill">Costo tiempo / u: <span id="sub-tiempo">$0.00</span></span>
+          </div>
+          <div class="fila-3">
+            <div class="campo">
+              <label for="td-tarifa-hora">Tarifa por hora ($/h)</label>
+              <input type="number" id="td-tarifa-hora" step="0.05" min="0" value="0.50" />
+            </div>
+            <div class="campo">
+              <label for="td-horas">Horas de impresión / u</label>
+              <input type="number" id="td-horas" step="1" min="0" value="0" />
+            </div>
+            <div class="campo">
+              <label for="td-minutos">Minutos de impresión / u</label>
+              <input type="number" id="td-minutos" step="1" min="0" max="59" value="35" />
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque bloque-filamento">
+          <div class="bloque-header">
+            <h2>2. Filamento</h2>
+            <span class="subtotal-pill">Costo filamento / u: <span id="sub-filamento">$0.00</span></span>
+          </div>
+          <div class="fila-3">
+            <div class="campo">
+              <label for="td-precio-rollo">Precio del rollo ($)</label>
+              <input type="number" id="td-precio-rollo" step="0.01" min="0" value="20" />
+            </div>
+            <div class="campo">
+              <label for="td-peso-rollo">Peso del rollo (g)</label>
+              <input type="number" id="td-peso-rollo" step="1" min="1" value="1000" />
+            </div>
+            <div class="campo">
+              <label for="td-gramos-pieza">Gramos usados / u (g)</label>
+              <input type="number" id="td-gramos-pieza" step="0.1" min="0" value="8" />
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque bloque-argollas">
+          <div class="bloque-header">
+            <h2>3. Argollas</h2>
+            <span class="subtotal-pill">Costo argollas / u: <span id="sub-argollas">$0.00</span></span>
+          </div>
+          <div class="fila-3">
+            <div class="campo">
+              <label for="td-costo-argollas">Costo paquete argollas ($)</label>
+              <input type="number" id="td-costo-argollas" step="0.01" min="0" value="10" />
+            </div>
+            <div class="campo">
+              <label for="td-cant-argollas">Unidades en el paquete</label>
+              <input type="number" id="td-cant-argollas" step="1" min="1" value="100" />
+            </div>
+            <div class="campo">
+              <label for="td-usadas-argollas">Argollas usadas / u</label>
+              <input type="number" id="td-usadas-argollas" step="1" min="0" value="1" />
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque bloque-clickers">
+          <div class="bloque-header">
+            <h2>4. Clickers</h2>
+            <span class="subtotal-pill">Costo clickers / u: <span id="sub-clickers">$0.00</span></span>
+          </div>
+          <div class="fila-3">
+            <div class="campo">
+              <label for="td-costo-clickers">Costo paquete clickers ($)</label>
+              <input type="number" id="td-costo-clickers" step="0.01" min="0" value="0" />
+            </div>
+            <div class="campo">
+              <label for="td-cant-clickers">Unidades en el paquete</label>
+              <input type="number" id="td-cant-clickers" step="1" min="1" value="1" />
+            </div>
+            <div class="campo">
+              <label for="td-usadas-clickers">Clickers usados / u</label>
+              <input type="number" id="td-usadas-clickers" step="1" min="0" value="0" />
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque bloque-otros">
+          <div class="bloque-header">
+            <h2>5. Otros agregados, margen, descuento y lote</h2>
+            <span class="subtotal-pill">Otros / u: <span id="sub-otros">$0.00</span></span>
+          </div>
+          <div class="fila-2" style="margin-bottom: 0.8rem;">
+            <div class="campo">
+              <label for="td-otros">Otros agregados / u (bolsa, sticker, cadena $)</label>
+              <input type="number" id="td-otros" step="0.01" min="0" value="0" />
+            </div>
+            <div class="campo">
+              <label for="td-margen">Margen de ganancia deseado (%)</label>
+              <input type="number" id="td-margen" step="1" min="0" value="30" />
+            </div>
+          </div>
+          <div class="fila-3">
+            <div class="campo">
+              <label for="td-unidades">Unidades a fabricar en este lote</label>
+              <input type="number" id="td-unidades" step="1" min="1" value="1" />
+            </div>
+            <div class="campo">
+              <label for="td-descuento">Descuento por lote (%)</label>
+              <input type="number" id="td-descuento" step="1" min="0" max="100" value="0" />
+            </div>
+            <div class="campo">
+              <label for="td-gasto-fijo">Gasto fijo a cubrir ($ opcional)</label>
+              <input type="number" id="td-gasto-fijo" step="0.01" min="0" value="0" />
+            </div>
+          </div>
+        </section>
+
+        <section class="resultados">
+          <div class="fila-resultado">
+            <span>Costo total de producción / u</span>
+            <div><strong id="td-res-costo">$0.00</strong><span class="bs-tag" id="td-bs-costo"></span></div>
+          </div>
+          <div class="fila-resultado destacada">
+            <span>Precio final por pieza</span>
+            <div><strong id="td-res-precio">$0.00</strong><span class="bs-tag" id="td-bs-precio"></span></div>
+          </div>
+          <div class="fila-resultado">
+            <span>Total a cobrar al cliente (lote)</span>
+            <div><strong id="td-res-total-cliente">$0.00</strong><span class="bs-tag" id="td-bs-total"></span></div>
+          </div>
+          <div class="fila-resultado">
+            <span>Ganancia neta / u</span>
+            <div><strong id="td-res-ganancia-u">$0.00</strong><span class="bs-tag" id="td-bs-gan-u"></span></div>
+          </div>
+          <div class="fila-resultado">
+            <span>Ganancia total del lote</span>
+            <div><strong id="td-res-ganancia-lote">$0.00</strong><span class="bs-tag" id="td-bs-gan-lote"></span></div>
+          </div>
+          <div class="fila-resultado">
+            <span>Punto de equilibrio</span>
+            <strong id="td-res-equilibrio">Sin gasto fijo</strong>
+          </div>
+        </section>
+
+        <section class="resumen-area">
+          <label for="td-factura-texto">Nota / Factura para el cliente</label>
+          <div class="resumen-fila">
+            <textarea id="td-factura-texto" class="input-oscuro" rows="7" readonly></textarea>
+            <div class="botones-columna">
+              <button type="button" id="td-btn-copiar-factura" class="btn-copiar btn-cliente">Copiar factura</button>
+              <button type="button" id="td-btn-imprimir" class="btn-copiar btn-imprimir">Imprimir ticket</button>
+              <button type="button" id="td-btn-guardar" class="btn-copiar btn-guardar">Guardar en historial</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="resumen-area">
+          <label for="td-resumen-texto">Resumen interno del taller (costos y ganancia)</label>
+          <div class="resumen-fila">
+            <textarea id="td-resumen-texto" class="input-oscuro" rows="5" readonly></textarea>
+            <button type="button" id="td-btn-copiar" class="btn-copiar">Copiar interno</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VISTA 2: CALCULADORA GENERAL -->
+    <section id="view-general" class="view">
+      <div class="panel-principal">
+        <div class="bloque-header" style="margin-bottom: 1rem;">
+          <h2>Calculadora general para cualquier producto</h2>
+          <span class="subtotal-pill">Comercio / Accesorios</span>
+        </div>
+
+        <div class="bloque">
+          <div class="fila-2" style="margin-bottom: 0.85rem;">
+            <div class="campo">
+              <label for="gen-producto">Producto o servicio</label>
+              <input type="text" id="gen-producto" value="Cargador 25W / Accesorio" />
+            </div>
+            <div class="campo">
+              <label for="gen-cliente">Cliente (opcional para factura)</label>
+              <input type="text" id="gen-cliente" placeholder="Ej: Carlos Gómez" />
+            </div>
+          </div>
+
+          <div class="fila-2" style="margin-bottom: 0.85rem;">
+            <div class="campo">
+              <label for="gen-costo-base">Costo base unitario ($)</label>
+              <input type="number" id="gen-costo-base" step="0.01" min="0" value="5.00" />
+            </div>
+            <div class="campo">
+              <label for="gen-extra">Empaque, envío o extras / u ($)</label>
+              <input type="number" id="gen-extra" step="0.01" min="0" value="0.50" />
+            </div>
+          </div>
+
+          <div class="fila-2" style="margin-bottom: 0.85rem;">
+            <div class="campo">
+              <label for="gen-margen">Margen deseado (%)</label>
+              <input type="number" id="gen-margen" step="1" min="0" value="40" />
+            </div>
+            <div class="campo">
+              <label for="gen-unidades">Unidades del lote</label>
+              <input type="number" id="gen-unidades" step="1" min="1" value="10" />
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label for="gen-descuento">Descuento por lote (%)</label>
+              <input type="number" id="gen-descuento" step="1" min="0" max="100" value="0" />
+            </div>
+            <div class="campo">
+              <label for="gen-gasto-fijo">Gasto fijo a cubrir ($ opcional)</label>
+              <input type="number" id="gen-gasto-fijo" step="0.01" min="0" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <section class="resultados">
+          <div class="fila-resultado">
+            <span>Costo real / u</span>
+            <div><strong id="gen-res-costo">$0.00</strong><span class="bs-tag" id="gen-bs-costo"></span></div>
+          </div>
+          <div class="fila-resultado destacada">
+            <span>Precio final por pieza</span>
+            <div><strong id="gen-res-precio">$0.00</strong><span class="bs-tag" id="gen-bs-precio"></span></div>
+          </div>
+          <div class="fila-resultado">
+            <span>Total a cobrar al cliente (lote)</span>
+            <div><strong id="gen-res-total-cliente">$0.00</strong><span class="bs-tag" id="gen-bs-total"></span></div>
+          </div>
+          <div class="fila-resultado">
+            <span>Ganancia neta / u</span>
+            <div><strong id="gen-res-ganancia-u">$0.00</strong><span class="bs-tag" id="gen-bs-gan-u"></span></div>
+          </div>
+          <div class="fila-resultado">
+            <span>Ganancia del lote</span>
+            <div><strong id="gen-res-ganancia-lote">$0.00</strong><span class="bs-tag" id="gen-bs-gan-lote"></span></div>
+          </div>
+          <div class="fila-resultado">
+            <span>Punto de equilibrio</span>
+            <strong id="gen-res-equilibrio">Sin gasto fijo</strong>
+          </div>
+        </section>
+
+        <section class="resumen-area">
+          <label for="gen-factura-texto">Nota / Factura para el cliente</label>
+          <div class="resumen-fila">
+            <textarea id="gen-factura-texto" class="input-oscuro" rows="7" readonly></textarea>
+            <div class="botones-columna">
+              <button type="button" id="gen-btn-copiar-factura" class="btn-copiar btn-cliente">Copiar factura</button>
+              <button type="button" id="gen-btn-imprimir" class="btn-copiar btn-imprimir">Imprimir ticket</button>
+              <button type="button" id="gen-btn-guardar" class="btn-copiar btn-guardar">Guardar en historial</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="resumen-area">
+          <label for="gen-resumen-texto">Resumen interno (costos y ganancia)</label>
+          <div class="resumen-fila">
+            <textarea id="gen-resumen-texto" class="input-oscuro" rows="4" readonly></textarea>
+            <button type="button" id="gen-btn-copiar" class="btn-copiar">Copiar interno</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- HISTORIAL RÁPIDO DE COTIZACIONES Y TICKETS -->
+    <section class="historial-panel">
+      <div class="bloque-header" style="margin-bottom: 0.2rem;">
+        <h2>Historial rápido de cotizaciones y tickets</h2>
+        <button type="button" id="btn-limpiar-historial" class="btn-hist peligro">Borrar historial</button>
+      </div>
+      <small style="color:#94a3b8;font-size:0.78rem;">Se guarda en este navegador para reabrir o imprimir tickets rápido.</small>
+      <div id="historial-lista" class="historial-lista"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DEL TICKET -->
+  <div id="ticket-modal" class="ticket-modal" aria-hidden="true">
+    <div class="ticket-hoja">
+      <div class="ticket-centro">
+        <p class="ticket-marca" id="tk-marca">OL 3D STUDIO</p>
+        <p class="ticket-sub" id="tk-sub">Impresión 3D Personalizada</p>
+      </div>
+      <div class="ticket-linea"></div>
+      <div class="ticket-fila"><span>Fecha:</span><span id="tk-fecha"></span></div>
+      <div class="ticket-fila" id="tk-fila-cliente" style="display:none;"><span>Cliente:</span><span id="tk-cliente"></span></div>
+      <div class="ticket-linea"></div>
+      <div><strong>Detalle:</strong></div>
+      <div id="tk-producto"></div>
+      <div class="ticket-fila" style="margin-top:6px;">
+        <span id="tk-cant"></span>
+        <span id="tk-pu"></span>
+      </div>
+      <div class="ticket-linea"></div>
+      <div class="ticket-fila ticket-total">
+        <span>TOTAL USD:</span>
+        <span id="tk-total"></span>
+      </div>
+      <div class="ticket-fila" style="font-weight:700;">
+        <span>TOTAL BS:</span>
+        <span id="tk-total-bs"></span>
+      </div>
+      <div class="ticket-linea"></div>
+      <div class="ticket-centro" style="font-size:10px;margin-top:6px;">
+        <div id="tk-contacto"></div>
+        <div style="margin-top:4px;">¡Gracias por su compra!</div>
+      </div>
+      <div class="ticket-controles">
+        <button type="button" id="tk-btn-print" class="ticket-btn-print">Imprimir</button>
+        <button type="button" id="tk-btn-close" class="ticket-btn-close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const MODOS_RUEDA = [
+      { id: "3d", label: "OL 3D STUDIO (Mi Taller)" },
+      { id: "general", label: "Calculadora General" },
+    ];
+    let indiceRueda = 0;
+
+    function cambiarModoRueda(vistaId) {
+      const idx = MODOS_RUEDA.findIndex((m) => m.id === vistaId);
+      if (idx !== -1) indiceRueda = idx;
+
+      document.querySelectorAll(".wheel-node, .view").forEach((el) => el.classList.remove("active"));
+      const nodo = document.querySelector(`.wheel-node[data-view="${vistaId}"]`);
+      if (nodo) {
+        nodo.classList.add("active");
+        nodo.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+      const vista = $(`view-${vistaId}`);
+      if (vista) vista.classList.add("active");
+
+      const actual = MODOS_RUEDA[indiceRueda] || MODOS_RUEDA[0];
+      if ($("rueda-indicador")) {
+        $("rueda-indicador").textContent = `Modo activo: ${actual.label}`;
+      }
+    }
+
+    document.querySelectorAll(".wheel-node").forEach((nodo) => {
+      nodo.addEventListener("click", () => cambiarModoRueda(nodo.dataset.view));
+    });
+
+    $("rueda-prev")?.addEventListener("click", () => {
+      indiceRueda = (indiceRueda - 1 + MODOS_RUEDA.length) % MODOS_RUEDA.length;
+      cambiarModoRueda(MODOS_RUEDA[indiceRueda].id);
+    });
+
+    $("rueda-next")?.addEventListener("click", () => {
+      indiceRueda = (indiceRueda + 1) % MODOS_RUEDA.length;
+      cambiarModoRueda(MODOS_RUEDA[indiceRueda].id);
+    });
+
+    $("rueda-track")?.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > 10) {
+        e.preventDefault();
+        indiceRueda = e.deltaY > 0
+          ? (indiceRueda + 1) % MODOS_RUEDA.length
+          : (indiceRueda - 1 + MODOS_RUEDA.length) % MODOS_RUEDA.length;
+        cambiarModoRueda(MODOS_RUEDA[indiceRueda].id);
+      }
+    }, { passive: false });
+
+    function moneda(valor) {
+      return `$${(Number.isFinite(valor) ? valor : 0).toFixed(2)}`;
+    }
+
+    function obtenerTasaActual() {
+      const t = parseFloat($("tasa-bs")?.value);
+      return Number.isFinite(t) && t > 0 ? t : 0;
+    }
+
+    function bsTexto(valorUsd) {
+      const tasa = obtenerTasaActual();
+      if (!tasa || !Number.isFinite(valorUsd)) return "";
+      const bs = valorUsd * tasa;
+      return `(Bs. ${bs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`;
+    }
+
+    function num(id, minimo = 0) {
+      const val = parseFloat($(id)?.value);
+      return Number.isFinite(val) ? Math.max(minimo, val) : minimo;
+    }
+
+    function entero(id, minimo = 0) {
+      const val = parseInt($(id)?.value, 10);
+      return Number.isFinite(val) ? Math.max(minimo, val) : minimo;
+    }
+
+    function fechaHoyClave() {
+      const hoy = new Date();
+      return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+    }
+
+    function fechaHoyTexto() {
+      return new Date().toLocaleDateString("es-VE", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      });
+    }
+
+    // TASA DIARIA AUTOMÁTICA
+    const CLAVE_TASA_GUARDADA = "calc_tasa_diaria_v1";
+
+    function guardarTasaLocal(tasa, fuente, fechaClave) {
+      try {
+        localStorage.setItem(CLAVE_TASA_GUARDADA, JSON.stringify({
+          tasa: Number(tasa.toFixed(2)),
+          fuente,
+          fechaClave,
+          actualizadoEn: fechaHoyTexto(),
+        }));
+      } catch {}
+    }
+
+    async function sincronizarTasaDiaria(forzar = false) {
+      const hoyClave = fechaHoyClave();
+      let guardado = null;
+      try {
+        guardado = JSON.parse(localStorage.getItem(CLAVE_TASA_GUARDADA) || "null");
+      } catch {}
+
+      if (guardado && Number.isFinite(guardado.tasa) && guardado.tasa > 0) {
+        if (!$("tasa-bs").value || !forzar) {
+          $("tasa-bs").value = guardado.tasa.toFixed(2);
+        }
+        $("tasa-estado-texto").textContent = `Tasa del día: Bs. ${guardado.tasa.toFixed(2)} / $`;
+        $("tasa-fecha-detalle").textContent = `${guardado.fuente || "Guardada"} · ${guardado.actualizadoEn || hoyClave}`;
+        recalcularTodo();
+      }
+
+      if (!forzar && guardado && guardado.fechaClave === hoyClave) {
+        return;
+      }
+
+      $("tasa-fecha-detalle").textContent = "Consultando tasa del día...";
+      try {
+        const resp = await fetch("https://ve.dolarapi.com/v1/dolares/oficial", { cache: "no-store" });
+        if (!resp.ok) throw new Error("Red no disponible");
+        const data = await resp.json();
+        const promedio = parseFloat(data?.promedio ?? data?.venta ?? data?.compra);
+        if (Number.isFinite(promedio) && promedio > 0) {
+          $("tasa-bs").value = promedio.toFixed(2);
+          guardarTasaLocal(promedio, "BCV Oficial", hoyClave);
+          $("tasa-estado-texto").textContent = `Tasa del día: Bs. ${promedio.toFixed(2)} / $`;
+          $("tasa-fecha-detalle").textContent = `Actualizada hoy (${fechaHoyTexto()}) · BCV Oficial`;
+          recalcularTodo();
+          return;
+        }
+        throw new Error("Dato inválido");
+      } catch {
+        const actual = obtenerTasaActual() || 50;
+        if (!guardado) {
+          $("tasa-bs").value = actual.toFixed(2);
+          guardarTasaLocal(actual, "Manual / Local", hoyClave);
+        }
+        $("tasa-estado-texto").textContent = `Tasa activa: Bs. ${(guardado?.tasa || actual).toFixed(2)} / $`;
+        $("tasa-fecha-detalle").textContent = guardado?.actualizadoEn
+          ? `Última guardada (${guardado.actualizadoEn}) · Puedes editarla si deseas`
+          : "Modo sin conexión · Puedes editar la tasa manualmente";
+        recalcularTodo();
+      }
+    }
+
+    $("btn-actualizar-tasa")?.addEventListener("click", () => sincronizarTasaDiaria(true));
+    $("tasa-bs")?.addEventListener("input", () => {
+      const val = obtenerTasaActual();
+      if (val > 0) {
+        guardarTasaLocal(val, "Editada manual", fechaHoyClave());
+        $("tasa-estado-texto").textContent = `Tasa activa: Bs. ${val.toFixed(2)} / $`;
+        $("tasa-fecha-detalle").textContent = `Ajustada hoy (${fechaHoyTexto()})`;
+      }
+      recalcularTodo();
+    });
+
+    // MODAL DE TICKET
+    let datosTicket3D = {};
+    let datosTicketGeneral = {};
+
+    function abrirModalTicket(datos) {
+      $("tk-marca").textContent = datos.marca;
+      $("tk-sub").textContent = datos.subtitulo;
+      $("tk-fecha").textContent = fechaHoyTexto();
+      if (datos.cliente) {
+        $("tk-fila-cliente").style.display = "flex";
+        $("tk-cliente").textContent = datos.cliente;
+      } else {
+        $("tk-fila-cliente").style.display = "none";
+      }
+      $("tk-producto").textContent = datos.producto;
+      $("tk-cant").textContent = `Cant: ${datos.cantidad} und`;
+      $("tk-pu").textContent = `P/U: ${datos.precioUnitario}`;
+      $("tk-total").textContent = datos.totalPagar;
+      $("tk-total-bs").textContent = datos.totalBs || "—";
+      $("tk-contacto").textContent = datos.contacto;
+
+      $("ticket-modal")?.classList.add("abierto");
+      $("ticket-modal")?.setAttribute("aria-hidden", "false");
+    }
+
+    function cerrarModalTicket() {
+      $("ticket-modal")?.classList.remove("abierto");
+      $("ticket-modal")?.setAttribute("aria-hidden", "true");
+    }
+
+    $("tk-btn-print")?.addEventListener("click", () => window.print());
+    $("tk-btn-close")?.addEventListener("click", cerrarModalTicket);
+    $("ticket-modal")?.addEventListener("click", (e) => {
+      if (e.target === $("ticket-modal")) cerrarModalTicket();
+    });
+
+    function recalcular3D() {
+      const producto = ($("td-producto")?.value || "Pieza 3D").trim() || "Pieza 3D";
+      const cliente = ($("td-cliente")?.value || "").trim();
+
+      const tarifaHora = num("td-tarifa-hora", 0);
+      const horas = num("td-horas", 0);
+      const minutos = num("td-minutos", 0);
+      const costoTiempoU = (horas + minutos / 60) * tarifaHora;
+
+      const precioRollo = num("td-precio-rollo", 0);
+      const pesoRollo = num("td-peso-rollo", 1);
+      const gramosPieza = num("td-gramos-pieza", 0);
+      const costoFilamentoU = (precioRollo / pesoRollo) * gramosPieza;
+
+      const costoArgollas = num("td-costo-argollas", 0);
+      const cantArgollas = entero("td-cant-argollas", 1);
+      const usadasArgollas = entero("td-usadas-argollas", 0);
+      const costoArgollasU = (costoArgollas / cantArgollas) * usadasArgollas;
+
+      const costoClickers = num("td-costo-clickers", 0);
+      const cantClickers = entero("td-cant-clickers", 1);
+      const usadasClickers = entero("td-usadas-clickers", 0);
+      const costoClickersU = (costoClickers / cantClickers) * usadasClickers;
+
+      const otrosU = num("td-otros", 0);
+      const margen = num("td-margen", 0);
+      const unidades = entero("td-unidades", 1);
+      const descuentoPct = Math.min(100, num("td-descuento", 0));
+      const gastoFijo = num("td-gasto-fijo", 0);
+
+      $("sub-tiempo").textContent = moneda(costoTiempoU);
+      $("sub-filamento").textContent = moneda(costoFilamentoU);
+      $("sub-argollas").textContent = moneda(costoArgollasU);
+      $("sub-clickers").textContent = moneda(costoClickersU);
+      $("sub-otros").textContent = moneda(otrosU);
+
+      const costoRealU = costoTiempoU + costoFilamentoU + costoArgollasU + costoClickersU + otrosU;
+      const precioBaseMargen = costoRealU * (1 + margen / 100);
+      const precioFinalU = precioBaseMargen * (1 - descuentoPct / 100);
+      const totalCliente = precioFinalU * unidades;
+      const gananciaU = precioFinalU - costoRealU;
+      const gananciaLote = gananciaU * unidades - gastoFijo;
+
+      let equilibrio = "Sin gasto fijo";
+      if (gastoFijo > 0) {
+        equilibrio = gananciaU > 0 ? `${Math.ceil(gastoFijo / gananciaU)} und` : "Margen insuficiente";
+      }
+
+      $("td-res-costo").textContent = moneda(costoRealU);
+      $("td-res-precio").textContent = moneda(precioFinalU);
+      $("td-res-total-cliente").textContent = moneda(totalCliente);
+      $("td-res-ganancia-u").textContent = moneda(gananciaU);
+      $("td-res-ganancia-lote").textContent = moneda(gananciaLote);
+      $("td-res-equilibrio").textContent = equilibrio;
+
+      $("td-bs-costo").textContent = bsTexto(costoRealU);
+      $("td-bs-precio").textContent = bsTexto(precioFinalU);
+      $("td-bs-total").textContent = bsTexto(totalCliente);
+      $("td-bs-gan-u").textContent = bsTexto(gananciaU);
+      $("td-bs-gan-lote").textContent = bsTexto(gananciaLote);
+
+      const tasa = obtenerTasaActual();
+      const totalBsStr = tasa > 0
+        ? `Bs. ${(totalCliente * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        : "";
+
+      datosTicket3D = {
+        modo: "3d",
+        marca: "OL 3D STUDIO",
+        subtitulo: "Impresión 3D Personalizada · Puerto Ordaz",
+        cliente,
+        producto,
+        cantidad: unidades,
+        precioUnitario: moneda(precioFinalU),
+        totalPagar: moneda(totalCliente),
+        totalBs: totalBsStr,
+        contacto: "@ol_studio3d · WhatsApp: 04249615302",
+        snapshot: {
+          "td-producto": producto,
+          "td-cliente": cliente,
+          "td-tarifa-hora": tarifaHora,
+          "td-horas": horas,
+          "td-minutos": minutos,
+          "td-precio-rollo": precioRollo,
+          "td-peso-rollo": pesoRollo,
+          "td-gramos-pieza": gramosPieza,
+          "td-costo-argollas": costoArgollas,
+          "td-cant-argollas": cantArgollas,
+          "td-usadas-argollas": usadasArgollas,
+          "td-costo-clickers": costoClickers,
+          "td-cant-clickers": cantClickers,
+          "td-usadas-clickers": usadasClickers,
+          "td-otros": otrosU,
+          "td-margen": margen,
+          "td-unidades": unidades,
+          "td-descuento": descuentoPct,
+          "td-gasto-fijo": gastoFijo,
+        },
+      };
+
+      $("td-factura-texto").value =
+        `OL 3D STUDIO · Nota de Pedido\n` +
+        `Fecha: ${fechaHoyTexto()}` +
+        (cliente ? ` | Cliente: ${cliente}\n` : `\n`) +
+        `Detalle: ${producto}` +
+        (descuentoPct > 0 ? ` (Dto. ${descuentoPct}%)\n` : `\n`) +
+        `Cantidad: ${unidades} und | Precio/pieza: ${moneda(precioFinalU)}\n` +
+        `Total a pagar: ${moneda(totalCliente)}` +
+        (totalBsStr ? ` (${totalBsStr})\n` : `\n`) +
+        `Contacto: @ol_studio3d · WhatsApp: 04249615302`;
+
+      $("td-resumen-texto").value =
+        `[INTERNO OL 3D STUDIO] ${producto} (${unidades} und)\n` +
+        `Tiempo: ${moneda(costoTiempoU)} | Filamento: ${moneda(costoFilamentoU)} | Argollas: ${moneda(costoArgollasU)} | Clickers: ${moneda(costoClickersU)} | Otros: ${moneda(otrosU)}\n` +
+        `Costo/u: ${moneda(costoRealU)} | Precio final/u: ${moneda(precioFinalU)} | Total cliente: ${moneda(totalCliente)}\n` +
+        `Ganancia neta/u: ${moneda(gananciaU)} | Ganancia lote: ${moneda(gananciaLote)} | Equilibrio: ${equilibrio}`;
+    }
+
+    function recalcularGeneral() {
+      const producto = ($("gen-producto")?.value || "Producto").trim() || "Producto";
+      const cliente = ($("gen-cliente")?.value || "").trim();
+      const costoBase = num("gen-costo-base", 0);
+      const extraU = num("gen-extra", 0);
+      const margen = num("gen-margen", 0);
+      const unidades = entero("gen-unidades", 1);
+      const descuentoPct = Math.min(100, num("gen-descuento", 0));
+      const gastoFijo = num("gen-gasto-fijo", 0);
+
+      const costoRealU = costoBase + extraU;
+      const precioBaseMargen = costoRealU * (1 + margen / 100);
+      const precioFinalU = precioBaseMargen * (1 - descuentoPct / 100);
+      const totalCliente = precioFinalU * unidades;
+      const gananciaU = precioFinalU - costoRealU;
+      const gananciaLote = gananciaU * unidades - gastoFijo;
+
+      let equilibrio = "Sin gasto fijo";
+      if (gastoFijo > 0) {
+        equilibrio = gananciaU > 0 ? `${Math.ceil(gastoFijo / gananciaU)} und` : "Margen insuficiente";
+      }
+
+      $("gen-res-costo").textContent = moneda(costoRealU);
+      $("gen-res-precio").textContent = moneda(precioFinalU);
+      $("gen-res-total-cliente").textContent = moneda(totalCliente);
+      $("gen-res-ganancia-u").textContent = moneda(gananciaU);
+      $("gen-res-ganancia-lote").textContent = moneda(gananciaLote);
+      $("gen-res-equilibrio").textContent = equilibrio;
+
+      $("gen-bs-costo").textContent = bsTexto(costoRealU);
+      $("gen-bs-precio").textContent = bsTexto(precioFinalU);
+      $("gen-bs-total").textContent = bsTexto(totalCliente);
+      $("gen-bs-gan-u").textContent = bsTexto(gananciaU);
+      $("gen-bs-gan-lote").textContent = bsTexto(gananciaLote);
+
+      const tasa = obtenerTasaActual();
+      const totalBsStr = tasa > 0
+        ? `Bs. ${(totalCliente * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        : "";
+
+      datosTicketGeneral = {
+        modo: "general",
+        marca: "SL TECH",
+        subtitulo: "Accesorios Móviles · Puerto Ordaz",
+        cliente,
+        producto,
+        cantidad: unidades,
+        precioUnitario: moneda(precioFinalU),
+        totalPagar: moneda(totalCliente),
+        totalBs: totalBsStr,
+        contacto: "WhatsApp: 04249615302",
+        snapshot: {
+          "gen-producto": producto,
+          "gen-cliente": cliente,
+          "gen-costo-base": costoBase,
+          "gen-extra": extraU,
+          "gen-margen": margen,
+          "gen-unidades": unidades,
+          "gen-descuento": descuentoPct,
+          "gen-gasto-fijo": gastoFijo,
+        },
+      };
+
+      $("gen-factura-texto").value =
+        `SL TECH · Nota de Venta\n` +
+        `Fecha: ${fechaHoyTexto()}` +
+        (cliente ? ` | Cliente: ${cliente}\n` : `\n`) +
+        `Producto: ${producto}` +
+        (descuentoPct > 0 ? ` (Dto. ${descuentoPct}%)\n` : `\n`) +
+        `Cantidad: ${unidades} und | Precio/pieza: ${moneda(precioFinalU)}\n` +
+        `Total a pagar: ${moneda(totalCliente)}` +
+        (totalBsStr ? ` (${totalBsStr})\n` : `\n`) +
+        `WhatsApp: 04249615302`;
+
+      $("gen-resumen-texto").value =
+        `[INTERNO] ${producto} (${unidades} und)\n` +
+        `Costo/u: ${moneda(costoRealU)} | Precio final/u: ${moneda(precioFinalU)} | Total cliente: ${moneda(totalCliente)}\n` +
+        `Ganancia neta/u: ${moneda(gananciaU)} | Ganancia lote: ${moneda(gananciaLote)} | Equilibrio: ${equilibrio}`;
+    }
+
+    function recalcularTodo() {
+      recalcular3D();
+      recalcularGeneral();
+    }
+
+    document.querySelectorAll("#view-3d input, #view-general input").forEach((inp) => {
+      inp.addEventListener("input", recalcularTodo);
+      inp.addEventListener("change", recalcularTodo);
+    });
+
+    async function copiarDesde(textareaId, btn) {
+      const texto = $(textareaId)?.value || "";
+      if (!texto) return;
+      try {
+        await navigator.clipboard.writeText(texto);
+        const original = btn.textContent;
+        btn.textContent = "¡Copiado!";
+        setTimeout(() => { btn.textContent = original; }, 1400);
+      } catch {
+        alert("No se pudo copiar automáticamente.");
+      }
+    }
+
+    $("td-btn-copiar-factura")?.addEventListener("click", (e) => copiarDesde("td-factura-texto", e.currentTarget));
+    $("td-btn-copiar")?.addEventListener("click", (e) => copiarDesde("td-resumen-texto", e.currentTarget));
+    $("td-btn-imprimir")?.addEventListener("click", () => abrirModalTicket(datosTicket3D));
+
+    $("gen-btn-copiar-factura")?.addEventListener("click", (e) => copiarDesde("gen-factura-texto", e.currentTarget));
+    $("gen-btn-copiar")?.addEventListener("click", (e) => copiarDesde("gen-resumen-texto", e.currentTarget));
+    $("gen-btn-imprimir")?.addEventListener("click", () => abrirModalTicket(datosTicketGeneral));
+
+    // HISTORIAL RÁPIDO
+    const CLAVE_HISTORIAL = "calc_historial_tickets_v1";
+
+    function leerHistorial() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(CLAVE_HISTORIAL) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function escribirHistorial(arr) {
+      try {
+        localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(arr.slice(0, 20)));
+      } catch {}
+    }
+
+    function renderizarHistorial() {
+      const lista = $("historial-lista");
+      if (!lista) return;
+      const items = leerHistorial();
+      if (!items.length) {
+        lista.innerHTML = `<small style="color:#64748b;">Aún no has guardado cotizaciones o tickets.</small>`;
+        return;
+      }
+
+      lista.innerHTML = "";
+      items.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "historial-item";
+
+        const meta = document.createElement("div");
+        meta.className = "historial-meta";
+        const titulo = document.createElement("strong");
+        titulo.textContent = `${item.producto} · ${item.cantidad} und (${item.totalPagar})`;
+        const sub = document.createElement("small");
+        sub.textContent = `${item.marca}${item.cliente ? ` · Cliente: ${item.cliente}` : ""} · ${item.fecha}`;
+        meta.append(titulo, sub);
+
+        const acciones = document.createElement("div");
+        acciones.className = "historial-acciones";
+
+        const btnCargar = document.createElement("button");
+        btnCargar.type = "button";
+        btnCargar.className = "btn-hist";
+        btnCargar.textContent = "Cargar";
+        btnCargar.addEventListener("click", () => {
+          cambiarModoRueda(item.modo === "general" ? "general" : "3d");
+          if (item.snapshot) {
+            Object.entries(item.snapshot).forEach(([idCampo, val]) => {
+              if ($(idCampo)) $(idCampo).value = val;
+            });
+            recalcularTodo();
+          }
+        });
+
+        const btnTicket = document.createElement("button");
+        btnTicket.type = "button";
+        btnTicket.className = "btn-hist";
+        btnTicket.textContent = "Ticket";
+        btnTicket.addEventListener("click", () => abrirModalTicket(item));
+
+        const btnBorrar = document.createElement("button");
+        btnBorrar.type = "button";
+        btnBorrar.className = "btn-hist peligro";
+        btnBorrar.textContent = "Eliminar";
+        btnBorrar.addEventListener("click", () => {
+          const actual = leerHistorial();
+          actual.splice(idx, 1);
+          escribirHistorial(actual);
+          renderizarHistorial();
+        });
+
+        acciones.append(btnCargar, btnTicket, btnBorrar);
+        div.append(meta, acciones);
+        lista.append(div);
+      });
+    }
+
+    function guardarEnHistorial(datos, btn) {
+      const items = leerHistorial();
+      items.unshift({
+        ...datos,
+        fecha: fechaHoyTexto(),
+      });
+      escribirHistorial(items);
+      renderizarHistorial();
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = "¡Guardado!";
+        setTimeout(() => { btn.textContent = orig; }, 1300);
+      }
+    }
+
+    $("td-btn-guardar")?.addEventListener("click", (e) => guardarEnHistorial(datosTicket3D, e.currentTarget));
+    $("gen-btn-guardar")?.addEventListener("click", (e) => guardarEnHistorial(datosTicketGeneral, e.currentTarget));
+    $("btn-limpiar-historial")?.addEventListener("click", () => {
+      escribirHistorial([]);
+      renderizarHistorial();
+    });
+
+    recalcularTodo();
+    renderizarHistorial();
+    sincronizarTasaDiaria(false);
+  </script>
+</body>
+</html>
